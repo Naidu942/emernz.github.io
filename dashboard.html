@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard – Emernz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0A4D8C;--blue-light:#1565A8;--blue-dark:#063661;--green:#1FB981;--orange:#FF9F43;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);min-height:100vh;}
+/* NAV */
+nav{background:white;border-bottom:1px solid var(--gray-200);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 1px 8px rgba(0,0,0,0.04);}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--blue);text-decoration:none;}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:18px;height:18px;fill:white;}
+.dot{color:var(--green);}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.user-chip{display:flex;align-items:center;gap:8px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:50px;padding:6px 14px 6px 6px;font-size:13px;font-weight:600;color:var(--gray-700);}
+.user-av{width:28px;height:28px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:12px;}
+.logout-btn{font-size:13px;color:var(--gray-600);background:none;border:none;cursor:pointer;font-family:inherit;font-weight:500;}
+.logout-btn:hover{color:var(--blue);}
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:calc(100vh - 64px);}
+/* SIDEBAR */
+.sidebar{background:white;border-right:1px solid var(--gray-200);padding:24px 0;}
+.sidebar-section{padding:0 16px;margin-bottom:24px;}
+.sidebar-label{font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1.5px;padding:0 8px;margin-bottom:8px;}
+.sidebar-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--gray-700);cursor:pointer;transition:all .2s;text-decoration:none;border:none;background:none;width:100%;font-family:inherit;}
+.sidebar-link:hover{background:var(--gray-50);color:var(--blue);}
+.sidebar-link.active{background:rgba(10,77,140,0.08);color:var(--blue);}
+.sidebar-link .icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.em-id-box{background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:14px;padding:16px;margin:16px;color:white;}
+.em-id-box .label{font-size:10px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.em-id-box .id{font-size:16px;font-weight:900;letter-spacing:1px;margin:4px 0;}
+.copy-id{display:block;width:100%;padding:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:white;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:10px;transition:all .2s;}
+.copy-id:hover{background:rgba(255,255,255,.2);}
+.share-nfc{display:block;width:100%;padding:8px;background:var(--green);border:none;color:white;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px;transition:all .2s;}
+/* MAIN */
+.main{padding:28px 32px;overflow-y:auto;}
+/* WELCOME BAR */
+.welcome-bar{background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:16px;padding:24px 28px;color:white;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.welcome-bar h2{font-size:22px;font-weight:800;margin-bottom:4px;}
+.welcome-bar p{font-size:13px;color:rgba(255,255,255,.7);}
+.complete-chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:8px 16px;font-size:13px;font-weight:600;color:white;display:flex;align-items:center;gap:6px;}
+.complete-chip.incomplete{background:rgba(255,159,67,.2);border-color:rgba(255,159,67,.4);}
+/* SECTION HEADING */
+.sec-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sec-heading h3{font-size:16px;font-weight:700;color:var(--gray-900);}
+.edit-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px solid var(--blue);color:var(--blue);background:white;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
+.edit-btn:hover{background:var(--blue);color:white;}
+.edit-btn.active-editing{background:var(--blue);color:white;}
+.save-btn{display:none;align-items:center;gap:6px;padding:8px 16px;background:linear-gradient(135deg,var(--green),#17A870);color:white;border:none;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;margin-left:8px;}
+.save-btn.show{display:flex;}
+.cancel-btn{display:none;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid var(--gray-200);color:var(--gray-600);background:white;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-left:6px;}
+.cancel-btn.show{display:flex;}
+/* PROFILE GRID */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+/* INFO CARD */
+.info-card{background:white;border:1px solid var(--gray-200);border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.info-card.full{grid-column:1/-1;}
+.info-card h4{font-size:12px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.info-card h4 .vis{font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;}
+.vis-pub{background:rgba(31,185,129,0.1);color:#0F9B6B;}
+.vis-hosp{background:rgba(255,159,67,0.1);color:#92400E;}
+/* VIEW MODE */
+.field-row{display:flex;margin-bottom:10px;gap:8px;}
+.field-row:last-child{margin-bottom:0;}
+.field-key{font-size:12px;color:var(--gray-600);min-width:120px;font-weight:500;padding-top:2px;flex-shrink:0;}
+.field-val{font-size:13px;color:var(--gray-900);font-weight:600;line-height:1.5;}
+.field-val.empty{color:var(--gray-400);font-weight:400;font-style:italic;}
+.field-val .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:50px;font-size:11px;font-weight:700;}
+.pill-green{background:rgba(31,185,129,0.1);color:#0F9B6B;}
+.pill-orange{background:rgba(255,159,67,0.1);color:#92400E;}
+.pill-red{background:rgba(239,68,68,0.08);color:#DC2626;}
+/* EDIT MODE FIELDS */
+.edit-field{display:none;width:100%;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:13px;font-family:inherit;color:var(--gray-900);outline:none;transition:all .2s;background:white;}
+.edit-field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,77,140,0.08);}
+.edit-field.editing{display:block;}
+.view-val{display:block;}
+.view-val.hidden{display:none;}
+/* CONTACT BADGE */
+.contact-badge{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.contact-badge:last-child{margin-bottom:0;}
+.cb-name{font-size:14px;font-weight:700;color:var(--gray-900);}
+.cb-rel{display:inline-block;background:rgba(10,77,140,0.08);color:var(--blue);font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;margin-left:6px;}
+.cb-meta{font-size:12px;color:var(--gray-600);margin-top:3px;}
+/* SHARE CARD */
+.share-card{background:white;border:1px solid var(--gray-200);border-radius:14px;padding:20px;margin-bottom:20px;}
+.share-card h4{font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:12px;}
+.share-url-row{display:flex;gap:8px;align-items:center;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:10px;padding:10px 14px;}
+.share-url-text{font-size:13px;color:var(--gray-600);flex:1;word-break:break-all;}
+.copy-link-btn{padding:7px 14px;background:var(--blue);color:white;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0;}
+.qr-hint{font-size:12px;color:var(--gray-400);margin-top:8px;}
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.product-card{background:white;border:1px solid var(--gray-200);border-radius:14px;padding:16px;text-align:center;}
+.product-card .prod-icon{font-size:32px;margin-bottom:8px;}
+.product-card h4{font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:4px;}
+.product-card p{font-size:11px;color:var(--gray-600);margin-bottom:10px;}
+.product-card .price{font-size:13px;font-weight:800;color:var(--green);}
+.order-btn{display:block;width:100%;padding:9px;background:var(--gray-100);color:var(--gray-700);border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;transition:all .2s;}
+.order-btn:hover{background:var(--blue);color:white;}
+/* SPINNER */
+.spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* LOADER OVERLAY */
+.loader{position:fixed;inset:0;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;z-index:999;backdrop-filter:blur(4px);}
+.loader-inner{text-align:center;}
+.loader-spinner{width:40px;height:40px;border:3px solid var(--gray-200);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px;}
+/* INCOMPLETE BANNER */
+.incomplete-banner{background:rgba(255,159,67,0.07);border:1px solid rgba(255,159,67,0.3);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.incomplete-banner p{font-size:13px;color:#92400E;font-weight:500;}
+.incomplete-banner a{color:var(--blue);font-weight:700;text-decoration:none;}
+@media(max-width:900px){.layout{grid-template-columns:1fr;}.sidebar{display:none;}.profile-grid{grid-template-columns:1fr;}.products-grid{grid-template-columns:1fr 1fr;}.main{padding:20px 16px;}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-spinner"></div>
+    <p style="color:var(--gray-600);font-size:14px;font-weight:600;">Loading your dashboard...</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L13.5 9H20L15 13.5L17 20L12 16L7 20L9 13.5L4 9H10.5L12 2Z"/></svg></div>
+    Emernz<span class="dot">.com</span>
+  </a>
+  <div class="nav-right">
+    <div class="user-chip">
+      <div class="user-av" id="userAv">?</div>
+      <span id="userName">Loading...</span>
+    </div>
+    <button class="logout-btn" onclick="signOut()">Sign Out</button>
+  </div>
+</nav>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="em-id-box">
+      <div class="label">Your Emernz ID</div>
+      <div class="id" id="sideEmId">Loading...</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:2px;">Keep this ID safe — it's printed on your card</div>
+      <button class="copy-id" onclick="copyEmId()">📋 Copy EM-ID</button>
+      <button class="share-nfc" onclick="copyProfileLink()">🔗 Copy Profile Link</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Account</div>
+      <button class="sidebar-link active" onclick="showTab('profile')">
+        <div class="icon" style="background:rgba(10,77,140,0.08);">👤</div> My Profile
+      </button>
+      <button class="sidebar-link" onclick="showTab('share')">
+        <div class="icon" style="background:rgba(31,185,129,0.1);">🔗</div> Share & NFC Link
+      </button>
+      <button class="sidebar-link" onclick="showTab('orders')">
+        <div class="icon" style="background:rgba(255,159,67,0.1);">📦</div> Order Products
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick Actions</div>
+      <a class="sidebar-link" id="viewProfileLink" href="#" target="_blank">
+        <div class="icon" style="background:rgba(239,68,68,0.08);">🚨</div> View Public Profile
+      </a>
+      <button class="sidebar-link" onclick="window.location.href='apply.html'">
+        <div class="icon" style="background:rgba(10,77,140,0.08);">✏️</div> Re-fill Application
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- WELCOME BAR -->
+    <div class="welcome-bar">
+      <div>
+        <h2 id="welcomeName">Welcome back!</h2>
+        <p>Manage your emergency profile and keep your info updated</p>
+      </div>
+      <div class="complete-chip" id="completeChip">✅ Profile Complete</div>
+    </div>
+
+    <!-- INCOMPLETE BANNER -->
+    <div class="incomplete-banner" id="incompleteBanner" style="display:none;">
+      <span style="font-size:20px;">⚠️</span>
+      <p>Your profile is not complete yet. <a href="apply.html">Fill in your emergency details →</a></p>
+    </div>
+
+    <!-- ── TAB: PROFILE ── -->
+    <div id="tab-profile">
+      <div class="sec-heading">
+        <h3>My Emergency Profile</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="edit-btn" id="editBtn" onclick="toggleEdit()">✏️ Edit Profile</button>
+          <button class="save-btn" id="saveBtn" onclick="saveProfile()">
+            <span id="saveBtnText">💾 Save Changes</span>
+          </button>
+          <button class="cancel-btn" id="cancelBtn" onclick="cancelEdit()">✕ Cancel</button>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <!-- Personal Info -->
+        <div class="info-card">
+          <h4>👤 Personal <span class="vis vis-pub">🌐 Public</span></h4>
+          <div id="personalFields"></div>
+        </div>
+
+        <!-- Blood & Health Quick View -->
+        <div class="info-card">
+          <h4>🩺 Medical Summary <span class="vis vis-pub">🌐 Public</span></h4>
+          <div id="medFields"></div>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="info-card full">
+          <h4>📞 Emergency Contacts <span class="vis vis-pub">🌐 Public</span></h4>
+          <div id="contactsView"></div>
+        </div>
+
+        <!-- Medical History -->
+        <div class="info-card full">
+          <h4>📋 Medical History <span class="vis vis-hosp">🏥 Hospital Only</span></h4>
+          <div id="historyFields"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: SHARE ── -->
+    <div id="tab-share" style="display:none;">
+      <h3 style="font-size:16px;font-weight:700;color:var(--gray-900);margin-bottom:16px;">Share & NFC Link</h3>
+      <div class="share-card">
+        <h4>🔗 Your Public Profile Link</h4>
+        <p style="font-size:13px;color:var(--gray-600);margin-bottom:12px;">Program this URL into any NFC chip, wristband, or QR code. Anyone who taps or scans will see your emergency info.</p>
+        <div class="share-url-row">
+          <div class="share-url-text" id="profileUrlDisplay">--</div>
+          <button class="copy-link-btn" onclick="copyProfileLink()">Copy</button>
+        </div>
+        <div class="qr-hint">💡 Paste this link to any NFC writer app (NFC Tools, TagWriter) or QR code generator</div>
+      </div>
+      <div class="share-card">
+        <h4>🪪 Your Emernz ID</h4>
+        <p style="font-size:13px;color:var(--gray-600);margin-bottom:12px;">This 10-digit ID is printed on your physical card or wristband. Hospital staff use this to look you up in their portal.</p>
+        <div class="share-url-row">
+          <div class="share-url-text" id="emIdDisplay2" style="font-size:18px;font-weight:800;color:var(--blue);letter-spacing:1px;">--</div>
+          <button class="copy-link-btn" onclick="copyEmId()">Copy ID</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: ORDERS ── -->
+    <div id="tab-orders" style="display:none;">
+      <h3 style="font-size:16px;font-weight:700;color:var(--gray-900);margin-bottom:6px;">Order Your Emergency Card / Wristband</h3>
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:20px;">We'll print your EM-ID and profile link on your chosen product and deliver it to you.</p>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="prod-icon">💳</div>
+          <h4>Emergency Card</h4>
+          <p>Wallet-sized PVC card with your EM-ID and QR code</p>
+          <div class="price">From ₹199</div>
+          <button class="order-btn" onclick="orderProduct('Emergency Card')">Order Now →</button>
+        </div>
+        <div class="product-card">
+          <div class="prod-icon">⌚</div>
+          <h4>NFC Wristband</h4>
+          <p>Waterproof silicone wristband with NFC chip + QR</p>
+          <div class="price">From ₹399</div>
+          <button class="order-btn" onclick="orderProduct('NFC Wristband')">Order Now →</button>
+        </div>
+        <div class="product-card">
+          <div class="prod-icon">📛</div>
+          <h4>Smart Badge</h4>
+          <p>Clip-on badge for schools, seniors, events</p>
+          <div class="price">From ₹149</div>
+          <button class="order-btn" onclick="orderProduct('Smart Badge')">Order Now →</button>
+        </div>
+        <div class="product-card">
+          <div class="prod-icon">🔑</div>
+          <h4>Key Chain Tag</h4>
+          <p>Durable tag for your keys with NFC + QR</p>
+          <div class="price">From ₹249</div>
+          <button class="order-btn" onclick="orderProduct('Key Chain Tag')">Order Now →</button>
+        </div>
+        <div class="product-card">
+          <div class="prod-icon">👨‍👩‍👧‍👦</div>
+          <h4>Family Pack (4)</h4>
+          <p>4 cards for your entire family — best value</p>
+          <div class="price">From ₹699</div>
+          <button class="order-btn" onclick="orderProduct('Family Pack')">Order Now →</button>
+        </div>
+        <div class="product-card">
+          <div class="prod-icon">🏫</div>
+          <h4>School Bulk</h4>
+          <p>50+ badges for schools & institutions</p>
+          <div class="price">₹80/badge</div>
+          <button class="order-btn" onclick="orderProduct('School Bulk')">Contact Us →</button>
+        </div>
+      </div>
+      <div style="background:rgba(10,77,140,0.04);border:1px solid rgba(10,77,140,0.15);border-radius:12px;padding:16px;font-size:13px;color:var(--blue);">
+        📧 To place an order, email us at <strong>orders@emernz.com</strong> with your Emernz ID (<strong id="orderEmId">--</strong>) and chosen product. We'll confirm and deliver within 5–7 days across Andhra Pradesh.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const { auth, db } = initFirebase();
+let profileData = {}, userEmId = '', isEditing = false;
+
+// ── Auth & Load ──
+requireAuth(auth).then(async user => {
+  const uSnap = await db.collection('users').doc(user.uid).get();
+  if (!uSnap.exists) { window.location.href = 'register.html'; return; }
+  const u = uSnap.data();
+  userEmId = u.emId;
+
+  // Update UI header
+  const name = u.fullName || user.displayName || 'User';
+  document.getElementById('userName').textContent = name;
+  document.getElementById('welcomeName').textContent = 'Welcome back, ' + name.split(' ')[0] + '! 👋';
+  document.getElementById('userAv').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('sideEmId').textContent = userEmId;
+  document.getElementById('emIdDisplay2').textContent = userEmId;
+  document.getElementById('orderEmId').textContent = userEmId;
+
+  const profileLink = window.location.origin + '/profile.html?id=' + userEmId;
+  document.getElementById('profileUrlDisplay').textContent = profileLink;
+  document.getElementById('viewProfileLink').href = profileLink;
+
+  if (!u.profileComplete) {
+    document.getElementById('incompleteBanner').style.display = 'flex';
+    document.getElementById('completeChip').className = 'complete-chip incomplete';
+    document.getElementById('completeChip').textContent = '⚠️ Profile Incomplete';
+  }
+
+  // Load profile
+  const pSnap = await db.collection('profiles').doc(userEmId).get();
+  if (pSnap.exists) {
+    profileData = pSnap.data();
+    renderProfile(profileData);
+  }
+
+  document.getElementById('loader').style.display = 'none';
+});
+
+// ── Tab switching ──
+function showTab(tab) {
+  ['profile','share','orders'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+  event.currentTarget && event.currentTarget.classList.add('active');
+}
+
+// ── Render helpers ──
+function fv(key) { return profileData[key] || ''; }
+function pill(text, cls) { return `<span class="pill ${cls}">${text}</span>`; }
+function bpPill(bp) {
+  if (!bp) return '';
+  if (bp.includes('High') || bp.includes('Medication')) return pill(bp,'pill-red');
+  if (bp.includes('Low')) return pill(bp,'pill-orange');
+  return pill(bp,'pill-green');
+}
+function sugarPill(s) {
+  if (!s) return '';
+  if (s.includes('None') || s.includes('Non-diabetic')) return pill(s,'pill-green');
+  if (s.includes('Pre')) return pill(s,'pill-orange');
+  return pill(s,'pill-red');
+}
+
+function fieldHTML(id, label, value, type='text', options=[]) {
+  const displayVal = value
+    ? (type === 'select' ? `<span class="view-val">${value}</span>` : `<span class="view-val">${value}</span>`)
+    : `<span class="view-val empty">Not provided</span>`;
+
+  let editHTML = '';
+  if (type === 'select') {
+    editHTML = `<select class="edit-field" id="edit_${id}">
+      ${options.map(o => `<option ${o === value ? 'selected' : ''}>${o}</option>`).join('')}
+    </select>`;
+  } else if (type === 'textarea') {
+    editHTML = `<textarea class="edit-field" id="edit_${id}" rows="3" style="resize:vertical">${value}</textarea>`;
+  } else {
+    editHTML = `<input type="${type}" class="edit-field" id="edit_${id}" value="${value.replace(/"/g,'&quot;')}">`;
+  }
+
+  return `<div class="field-row">
+    <div class="field-key">${label}</div>
+    <div class="field-val" id="view_${id}">${displayVal}</div>
+    ${editHTML}
+  </div>`;
+}
+
+const BG_OPTIONS = ['','A+','A-','B+','B-','O+','O-','AB+','AB-','Unknown'];
+const GENDER_OPTIONS = ['','Male','Female','Other','Prefer not to say'];
+const BP_OPTIONS = ['','Normal','High (Hypertension)','Low (Hypotension)','On Medication for BP','Not Known'];
+const SUGAR_OPTIONS = ['','None / Non-diabetic','Pre-diabetic','Type 1 Diabetes','Type 2 Diabetes','Insulin Dependent','Not Known'];
+const REL_OPTIONS = ['','Father','Mother','Spouse','Son','Daughter','Brother','Sister','Friend','Guardian','Other'];
+
+function renderProfile(p) {
+  // Personal
+  document.getElementById('personalFields').innerHTML =
+    fieldHTML('fullName','Full Name', fv('fullName')) +
+    fieldHTML('dob','Date of Birth', fv('dob'), 'date') +
+    fieldHTML('gender','Gender', fv('gender'), 'select', GENDER_OPTIONS) +
+    fieldHTML('address','Home Address', fv('address')) +
+    fieldHTML('city','City', fv('city')) +
+    fieldHTML('state','State', fv('state')) +
+    fieldHTML('pin','PIN Code', fv('pin')) +
+    fieldHTML('abhaNumber','ABHA Number', fv('abhaNumber'));
+
+  // Medical Summary
+  const bpDisplay = p.bloodPressure ? `<div class="view-val">${bpPill(p.bloodPressure)}</div>` : `<div class="view-val empty">Not provided</div>`;
+  const sugarDisplay = p.sugarLevel ? `<div class="view-val">${sugarPill(p.sugarLevel)}</div>` : `<div class="view-val empty">Not provided</div>`;
+
+  document.getElementById('medFields').innerHTML =
+    fieldHTML('bloodGroup','Blood Group', fv('bloodGroup'), 'select', BG_OPTIONS) +
+    `<div class="field-row"><div class="field-key">Blood Pressure</div>${bpDisplay}<select class="edit-field" id="edit_bloodPressure">${BP_OPTIONS.map(o=>`<option ${o===fv('bloodPressure')?'selected':''}>${o}</option>`).join('')}</select></div>` +
+    `<div class="field-row"><div class="field-key">Sugar Level</div>${sugarDisplay}<select class="edit-field" id="edit_sugarLevel">${SUGAR_OPTIONS.map(o=>`<option ${o===fv('sugarLevel')?'selected':''}>${o}</option>`).join('')}</select></div>` +
+    fieldHTML('allergies','Allergies', fv('allergies'), 'textarea') +
+    fieldHTML('currentMedications','Medications', fv('currentMedications'), 'textarea') +
+    fieldHTML('majorHealthIssues','Major Issues', fv('majorHealthIssues'), 'textarea');
+
+  // Contacts (view mode)
+  let ctHtml = '';
+  if (fv('ec1Name')) {
+    ctHtml += `<div class="contact-badge">
+      <div><span class="cb-name">${fv('ec1Name')}</span><span class="cb-rel">${fv('ec1Relation')}</span></div>
+      <div class="cb-meta">${fv('ec1Phone')}${fv('ec1Profession') ? ' · ' + fv('ec1Profession') : ''}</div>
+    </div>`;
+  }
+  if (fv('ec2Name')) {
+    ctHtml += `<div class="contact-badge">
+      <div><span class="cb-name">${fv('ec2Name')}</span><span class="cb-rel">${fv('ec2Relation')}</span></div>
+      <div class="cb-meta">${fv('ec2Phone')}${fv('ec2Profession') ? ' · ' + fv('ec2Profession') : ''}</div>
+    </div>`;
+  }
+  if (!ctHtml) ctHtml = '<p style="font-size:13px;color:#94A3B8;">No emergency contacts added yet</p>';
+
+  // Add edit fields for contacts
+  ctHtml += `<div class="edit-field" id="edit_contacts_block" style="display:none;background:none;border:none;box-shadow:none;padding:0;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">
+      <div><label style="font-size:11px;font-weight:600;color:var(--gray-600);">Contact 1 Name</label><input class="edit-field editing" id="edit_ec1Name" value="${fv('ec1Name')}" style="margin-top:4px;display:block;"></div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--gray-600);">Relationship</label><select class="edit-field editing" id="edit_ec1Relation" style="margin-top:4px;display:block;">${REL_OPTIONS.map(o=>`<option ${o===fv('ec1Relation')?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--gray-600);">Phone</label><input class="edit-field editing" id="edit_ec1Phone" value="${fv('ec1Phone')}" style="margin-top:4px;display:block;"></div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--gray-600);">Profession</label><input class="edit-field editing" id="edit_ec1Profession" value="${fv('ec1Profession')}" style="margin-top:4px;display:block;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div><label style="font-size:11px;font-weight:600;color:var(--gray-600);">Contact 2 Name</label><input class="edit-field editing" id="edit_ec2Name" value="${fv('ec2Name')}" style="margin-top:4px;display:block;"></div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--gray-600);">Relationship</label><select class="edit-field editing" id="edit_ec2Relation" style="margin-top:4px;display:block;">${REL_OPTIONS.map(o=>`<option ${o===fv('ec2Relation')?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--gray-600);">Phone</label><input class="edit-field editing" id="edit_ec2Phone" value="${fv('ec2Phone')}" style="margin-top:4px;display:block;"></div>
+    </div>
+  </div>`;
+
+  document.getElementById('contactsView').innerHTML = ctHtml;
+
+  // Medical History
+  document.getElementById('historyFields').innerHTML =
+    fieldHTML('pastSurgeries','Past Surgeries', fv('pastSurgeries'), 'textarea') +
+    fieldHTML('ongoingTreatments','Ongoing Treatments', fv('ongoingTreatments'), 'textarea') +
+    fieldHTML('mentalHealth','Mental Health', fv('mentalHealth'), 'textarea') +
+    fieldHTML('familyHistory','Family History', fv('familyHistory'), 'textarea') +
+    fieldHTML('doctorName','Family Doctor', fv('doctorName')) +
+    fieldHTML('doctorPhone','Doctor Phone', fv('doctorPhone')) +
+    fieldHTML('doctorHospital','Hospital/Clinic', fv('doctorHospital')) +
+    fieldHTML('insuranceProvider','Insurance', fv('insuranceProvider')) +
+    fieldHTML('policyNumber','Policy No.', fv('policyNumber'));
+}
+
+// ── Toggle edit mode ──
+function toggleEdit() {
+  isEditing = !isEditing;
+  document.querySelectorAll('.edit-field').forEach(el => el.classList.toggle('editing', isEditing));
+  document.querySelectorAll('.view-val').forEach(el => el.classList.toggle('hidden', isEditing));
+  document.getElementById('edit_contacts_block').style.display = isEditing ? 'block' : 'none';
+  // Hide the static contact badges in edit mode
+  document.querySelectorAll('.contact-badge').forEach(el => el.style.display = isEditing ? 'none' : 'block');
+  document.getElementById('editBtn').classList.toggle('active-editing', isEditing);
+  document.getElementById('editBtn').textContent = isEditing ? '✏️ Editing...' : '✏️ Edit Profile';
+  document.getElementById('saveBtn').classList.toggle('show', isEditing);
+  document.getElementById('cancelBtn').classList.toggle('show', isEditing);
+}
+
+function cancelEdit() {
+  isEditing = false;
+  renderProfile(profileData);
+  document.querySelectorAll('.edit-field').forEach(el => el.classList.remove('editing'));
+  document.getElementById('editBtn').classList.remove('active-editing');
+  document.getElementById('editBtn').textContent = '✏️ Edit Profile';
+  document.getElementById('saveBtn').classList.remove('show');
+  document.getElementById('cancelBtn').classList.remove('show');
+}
+
+// ── Save profile ──
+async function saveProfile() {
+  document.getElementById('saveBtnText').innerHTML = '<div class="spinner" style="display:inline-block;"></div> Saving...';
+  document.getElementById('saveBtn').disabled = true;
+
+  const getVal = id => { const el = document.getElementById('edit_' + id); return el ? el.value.trim() : (profileData[id] || ''); };
+
+  const updates = {
+    fullName: getVal('fullName'), dob: getVal('dob'), gender: getVal('gender'),
+    bloodGroup: getVal('bloodGroup'), abhaNumber: getVal('abhaNumber'),
+    address: getVal('address'), city: getVal('city'), state: getVal('state'), pin: getVal('pin'),
+    bloodPressure: getVal('bloodPressure'), sugarLevel: getVal('sugarLevel'),
+    allergies: getVal('allergies'), currentMedications: getVal('currentMedications'),
+    majorHealthIssues: getVal('majorHealthIssues'),
+    ec1Name: getVal('ec1Name'), ec1Relation: getVal('ec1Relation'), ec1Phone: getVal('ec1Phone'), ec1Profession: getVal('ec1Profession'),
+    ec2Name: getVal('ec2Name'), ec2Relation: getVal('ec2Relation'), ec2Phone: getVal('ec2Phone'),
+    pastSurgeries: getVal('pastSurgeries'), ongoingTreatments: getVal('ongoingTreatments'),
+    mentalHealth: getVal('mentalHealth'), familyHistory: getVal('familyHistory'),
+    doctorName: getVal('doctorName'), doctorPhone: getVal('doctorPhone'), doctorHospital: getVal('doctorHospital'),
+    insuranceProvider: getVal('insuranceProvider'), policyNumber: getVal('policyNumber'),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try {
+    await db.collection('profiles').doc(userEmId).update(updates);
+    profileData = { ...profileData, ...updates };
+    cancelEdit();
+    showToast('Profile updated successfully! Your NFC link reflects the new data instantly. ✅');
+  } catch(err) {
+    showToast('Error saving: ' + err.message, 'error');
+    document.getElementById('saveBtnText').textContent = '💾 Save Changes';
+    document.getElementById('saveBtn').disabled = false;
+  }
+}
+
+// ── Utilities ──
+function copyEmId() {
+  navigator.clipboard.writeText(userEmId).then(() => showToast('EM-ID copied!'));
+}
+function copyProfileLink() {
+  const url = window.location.origin + '/profile.html?id=' + userEmId;
+  navigator.clipboard.writeText(url).then(() => showToast('Profile link copied!'));
+}
+function orderProduct(name) {
+  showToast('📧 Please email orders@emernz.com with your EM-ID: ' + userEmId + ' and product: ' + name, 'info');
+}
+function signOut() {
+  auth.signOut().then(() => window.location.href = 'index.html');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Your Emergency Profile – Emernz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0A4D8C;--blue-light:#1565A8;--blue-dark:#063661;--green:#1FB981;--orange:#FF9F43;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);min-height:100vh;}
+/* NAV */
+.top-bar{position:sticky;top:0;left:0;right:0;padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;background:white;border-bottom:1px solid var(--gray-200);z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--blue);text-decoration:none;}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:18px;height:18px;fill:white;}
+.dot{color:var(--green);}
+.user-pill{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-600);}
+.user-av{width:30px;height:30px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:13px;}
+/* STEPPER */
+.stepper-wrap{background:white;border-bottom:1px solid var(--gray-200);padding:20px 5%;}
+.step-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.step-title-row h2{font-size:15px;font-weight:700;color:var(--gray-900);}
+.step-title-row span{font-size:13px;color:var(--gray-600);}
+.steps{display:flex;gap:4px;}
+.step-dot{flex:1;height:6px;border-radius:3px;background:var(--gray-200);transition:background .3s;}
+.step-dot.done{background:var(--green);}
+.step-dot.active{background:var(--blue);}
+.step-labels{display:flex;justify-content:space-between;margin-top:6px;}
+.step-label{font-size:10px;color:var(--gray-400);font-weight:500;text-align:center;flex:1;}
+.step-label.active{color:var(--blue);font-weight:700;}
+.step-label.done{color:var(--green);}
+/* MAIN */
+.main{max-width:720px;margin:0 auto;padding:32px 20px 80px;}
+/* SECTION CARD */
+.section-card{background:white;border-radius:18px;border:1px solid var(--gray-200);margin-bottom:20px;overflow:hidden;}
+.section-head{padding:20px 28px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:14px;background:var(--gray-50);}
+.section-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-icon.blue{background:rgba(10,77,140,0.08);}
+.section-icon.green{background:rgba(31,185,129,0.1);}
+.section-icon.orange{background:rgba(255,159,67,0.1);}
+.section-icon.red{background:rgba(239,68,68,0.08);}
+.section-head-text h3{font-size:16px;font-weight:700;color:var(--gray-900);}
+.section-head-text p{font-size:12px;color:var(--gray-600);margin-top:2px;}
+.section-body{padding:24px 28px;}
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:6px;}
+.required{color:#EF4444;margin-left:2px;}
+.form-input,.form-select,.form-textarea{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:14px;font-family:inherit;color:var(--gray-900);outline:none;transition:all .2s;background:white;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,77,140,0.08);}
+.form-textarea{min-height:90px;resize:vertical;line-height:1.6;}
+.form-hint{font-size:11px;color:var(--gray-400);margin-top:4px;}
+.form-select{cursor:pointer;}
+/* RADIO / CHECKBOX GROUP */
+.radio-group,.check-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;}
+.radio-opt,.check-opt{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--gray-700);font-weight:500;}
+.radio-opt input,.check-opt input{accent-color:var(--blue);cursor:pointer;}
+/* OPTIONAL BADGE */
+.optional-badge{display:inline-block;background:var(--gray-100);color:var(--gray-400);font-size:10px;font-weight:600;padding:2px 8px;border-radius:50px;margin-left:6px;vertical-align:middle;}
+/* VISIBILITY NOTE */
+.vis-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:50px;margin-left:8px;}
+.vis-public{background:rgba(31,185,129,0.1);color:#0F9B6B;}
+.vis-hospital{background:rgba(255,159,67,0.1);color:#92400E;}
+/* CONTACT DIVIDER */
+.contact-sep{border:none;border-top:1px dashed var(--gray-200);margin:20px 0;}
+.contact-label{font-size:12px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;}
+/* INFO BOX */
+.info-box{background:rgba(10,77,140,0.04);border:1px solid rgba(10,77,140,0.15);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--blue);line-height:1.6;margin-bottom:20px;display:flex;gap:8px;}
+.info-box.orange{background:rgba(255,159,67,0.05);border-color:rgba(255,159,67,0.3);color:#92400E;}
+/* ABHA */
+.abha-row{display:flex;gap:12px;align-items:flex-end;}
+.abha-row .form-group{flex:1;margin-bottom:0;}
+.abha-btn{padding:11px 18px;background:linear-gradient(135deg,#0F9B6B,var(--green));color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;}
+/* STEP PAGE */
+.step-page{display:none;}
+.step-page.active{display:block;}
+/* REVIEW TABLE */
+.review-section{margin-bottom:24px;}
+.review-section h4{font-size:13px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--gray-100);}
+.review-row{display:flex;padding:8px 0;border-bottom:1px solid var(--gray-50);}
+.review-key{font-size:13px;color:var(--gray-600);font-weight:500;min-width:160px;flex-shrink:0;}
+.review-val{font-size:13px;color:var(--gray-900);font-weight:600;}
+.review-val.empty{color:var(--gray-400);font-weight:400;font-style:italic;}
+/* NAVIGATION */
+.nav-btns{display:flex;justify-content:space-between;align-items:center;padding-top:24px;}
+.btn-back{display:flex;align-items:center;gap:6px;padding:11px 24px;border:1.5px solid var(--gray-200);color:var(--gray-700);background:white;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-back:hover{border-color:var(--blue);color:var(--blue);}
+.btn-next{display:flex;align-items:center;gap:8px;padding:12px 28px;background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;border:none;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(10,77,140,0.3);}
+.btn-next.green{background:linear-gradient(135deg,var(--green),#17A870);}
+.btn-next:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.spinner-sm{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* SUCCESS PAGE */
+.success-page{display:none;text-align:center;padding:60px 20px;}
+.success-page.show{display:block;}
+.success-icon{font-size:64px;margin-bottom:16px;}
+.success-page h2{font-size:28px;font-weight:800;color:var(--gray-900);margin-bottom:8px;}
+.success-page p{font-size:16px;color:var(--gray-600);margin-bottom:28px;}
+.em-id-card{background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:16px;padding:24px 32px;display:inline-block;margin:0 auto 28px;min-width:280px;}
+.em-id-card .label{font-size:12px;color:rgba(255,255,255,.7);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.em-id-card .id{font-size:28px;font-weight:900;color:white;letter-spacing:2px;margin:6px 0;}
+.em-id-card .sub{font-size:12px;color:rgba(255,255,255,.6);}
+.share-row{background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:12px;padding:12px 16px;display:flex;gap:10px;align-items:center;margin-bottom:20px;}
+.share-url{font-size:13px;color:var(--gray-600);flex:1;word-break:break-all;}
+.copy-btn{padding:8px 16px;background:var(--blue);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0;}
+.btn-dash{padding:14px 32px;background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;border:none;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.btn-dash:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(10,77,140,0.3);}
+@media(max-width:600px){.form-row,.form-row-3{grid-template-columns:1fr;}.main{padding:20px 14px 60px;}.section-body{padding:18px 16px;}.section-head{padding:16px 18px;}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L13.5 9H20L15 13.5L17 20L12 16L7 20L9 13.5L4 9H10.5L12 2Z"/></svg></div>
+    Emernz<span class="dot">.com</span>
+  </a>
+  <div class="user-pill">
+    <div class="user-av" id="userAv">?</div>
+    <span id="userName">Loading...</span>
+  </div>
+</div>
+
+<!-- STEPPER -->
+<div class="stepper-wrap" id="stepperWrap">
+  <div class="step-title-row">
+    <h2 id="stepTitle">Step 1 of 5 — Personal Information</h2>
+    <span id="stepPercent">20% complete</span>
+  </div>
+  <div class="steps">
+    <div class="step-dot active" id="dot1"></div>
+    <div class="step-dot" id="dot2"></div>
+    <div class="step-dot" id="dot3"></div>
+    <div class="step-dot" id="dot4"></div>
+    <div class="step-dot" id="dot5"></div>
+  </div>
+  <div class="step-labels">
+    <span class="step-label active" id="lbl1">Personal</span>
+    <span class="step-label" id="lbl2">Contacts</span>
+    <span class="step-label" id="lbl3">Medical</span>
+    <span class="step-label" id="lbl4">History</span>
+    <span class="step-label" id="lbl5">Review</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SUCCESS PAGE (shown after submit) -->
+  <div class="success-page" id="successPage">
+    <div class="success-icon">🎉</div>
+    <h2>Your Emergency Profile is Live!</h2>
+    <p>Your unique Emernz ID has been created. Share this link on your NFC card, wristband, or anywhere.</p>
+    <div class="em-id-card">
+      <div class="label">Your Emernz Emergency ID</div>
+      <div class="id" id="successEmId">EM-----------</div>
+      <div class="sub">Unique · Permanent · Linked to your profile</div>
+    </div>
+    <p style="font-size:14px;color:var(--gray-600);margin-bottom:12px;font-weight:600;">Your public profile link:</p>
+    <div class="share-row">
+      <div class="share-url" id="shareUrl"></div>
+      <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+    </div>
+    <a href="dashboard.html" class="btn-dash">Go to My Dashboard →</a>
+  </div>
+
+  <!-- STEP 1: PERSONAL INFORMATION -->
+  <div class="step-page active" id="step1">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon blue">👤</div>
+        <div class="section-head-text">
+          <h3>Personal Information <span class="vis-note vis-public">🌐 Public</span></h3>
+          <p>Basic details visible to anyone who scans your card in an emergency</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input type="text" class="form-input" id="fullName" placeholder="E.g. Ravi Kumar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date of Birth <span class="required">*</span></label>
+            <input type="date" class="form-input" id="dob" max="">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Gender <span class="required">*</span></label>
+            <select class="form-select" id="gender">
+              <option value="">Select gender</option>
+              <option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Group <span class="required">*</span></label>
+            <select class="form-select" id="bloodGroup">
+              <option value="">Select blood group</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option><option>Unknown</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Home Address <span class="required">*</span></label>
+          <input type="text" class="form-input" id="address" placeholder="Door No, Street Name, Area">
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label">City <span class="required">*</span></label>
+            <input type="text" class="form-input" id="city" placeholder="Rajamahendravaram">
+          </div>
+          <div class="form-group">
+            <label class="form-label">State</label>
+            <input type="text" class="form-input" id="state" placeholder="Andhra Pradesh" value="Andhra Pradesh">
+          </div>
+          <div class="form-group">
+            <label class="form-label">PIN Code</label>
+            <input type="text" class="form-input" id="pin" placeholder="533001" maxlength="6">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ABHA Number <span class="optional-badge">Optional</span></label>
+          <div class="abha-row">
+            <div class="form-group">
+              <input type="text" class="form-input" id="abhaNumber" placeholder="14-digit ABHA number (e.g. 1234-5678-9012-34)" style="margin-bottom:0;">
+              <div class="form-hint">ABHA = Ayushman Bharat Health Account. Helps doctors access your national health records.</div>
+            </div>
+            <a href="https://healthid.ndhm.gov.in/" target="_blank" class="abha-btn" style="text-decoration:none;padding:11px 14px;font-size:12px;">Create ABHA →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <span></span>
+      <button class="btn-next" onclick="goStep(2)">Next: Emergency Contacts →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: EMERGENCY CONTACTS -->
+  <div class="step-page" id="step2">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon green">📞</div>
+        <div class="section-head-text">
+          <h3>Emergency Contacts <span class="vis-note vis-public">🌐 Public</span></h3>
+          <p>Who should be contacted first in an emergency</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="contact-label">Primary Contact (Required)</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input type="text" class="form-input" id="ec1Name" placeholder="E.g. Sita Kumar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Relationship <span class="required">*</span></label>
+            <select class="form-select" id="ec1Relation">
+              <option value="">Select relationship</option>
+              <option>Father</option><option>Mother</option><option>Spouse</option><option>Son</option><option>Daughter</option><option>Brother</option><option>Sister</option><option>Friend</option><option>Guardian</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Mobile Number <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="ec1Phone" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Profession <span class="optional-badge">Optional</span></label>
+            <input type="text" class="form-input" id="ec1Profession" placeholder="E.g. Teacher, Engineer">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Home Address <span class="optional-badge">Optional</span></label>
+          <input type="text" class="form-input" id="ec1Address" placeholder="Their home address">
+        </div>
+
+        <hr class="contact-sep">
+
+        <div class="contact-label">Secondary Contact <span class="optional-badge" style="font-size:11px;">Optional</span></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="ec2Name" placeholder="E.g. Raju Kumar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Relationship</label>
+            <select class="form-select" id="ec2Relation">
+              <option value="">Select relationship</option>
+              <option>Father</option><option>Mother</option><option>Spouse</option><option>Son</option><option>Daughter</option><option>Brother</option><option>Sister</option><option>Friend</option><option>Guardian</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <input type="tel" class="form-input" id="ec2Phone" placeholder="+91 99887 76655">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Profession</label>
+            <input type="text" class="form-input" id="ec2Profession" placeholder="E.g. Doctor, Farmer">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-back" onclick="goStep(1)">← Back</button>
+      <button class="btn-next" onclick="goStep(3)">Next: Medical Summary →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: MEDICAL SUMMARY (PUBLIC) -->
+  <div class="step-page" id="step3">
+    <div class="info-box">
+      🌐 <div>This information will be <strong>visible to anyone</strong> who scans your card — including bystanders and first responders. Keep it brief and accurate.</div>
+    </div>
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon orange">🩺</div>
+        <div class="section-head-text">
+          <h3>Medical Summary <span class="vis-note vis-public">🌐 Public</span></h3>
+          <p>Critical health info visible to anyone who scans your card</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Blood Pressure Status <span class="required">*</span></label>
+            <select class="form-select" id="bloodPressure">
+              <option value="">Select status</option>
+              <option>Normal</option>
+              <option>High (Hypertension)</option>
+              <option>Low (Hypotension)</option>
+              <option>On Medication for BP</option>
+              <option>Not Known</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Diabetes / Sugar Level <span class="required">*</span></label>
+            <select class="form-select" id="sugarLevel">
+              <option value="">Select status</option>
+              <option>None / Non-diabetic</option>
+              <option>Pre-diabetic</option>
+              <option>Type 1 Diabetes</option>
+              <option>Type 2 Diabetes</option>
+              <option>Insulin Dependent</option>
+              <option>Not Known</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Known Allergies <span class="required">*</span></label>
+          <textarea class="form-textarea" id="allergies" placeholder="E.g. Penicillin, Peanuts, Shellfish, Latex — write 'None' if no allergies"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Medications <span class="optional-badge">Optional</span></label>
+          <textarea class="form-textarea" id="currentMedications" placeholder="E.g. Metformin 500mg, Amlodipine 5mg — include dosage if possible"></textarea>
+          <div class="form-hint">List the medications you are taking right now</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Major Health Issues / Conditions <span class="optional-badge">Optional</span></label>
+          <textarea class="form-textarea" id="majorHealthIssues" placeholder="E.g. Asthma, Epilepsy, Heart disease, Kidney disease..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-back" onclick="goStep(2)">← Back</button>
+      <button class="btn-next" onclick="goStep(4)">Next: Medical History →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: MEDICAL HISTORY (HOSPITAL ONLY) -->
+  <div class="step-page" id="step4">
+    <div class="info-box orange">
+      🏥 <div>This section is <strong>for verified hospital staff only</strong>. Doctors who log in with their hospital credentials can see this. It will NOT be shown to the public.</div>
+    </div>
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon red">📋</div>
+        <div class="section-head-text">
+          <h3>Medical History <span class="vis-note vis-hospital">🏥 Hospital Only</span></h3>
+          <p>Detailed history visible only to verified doctors and hospitals</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-group">
+          <label class="form-label">Past Surgeries <span class="optional-badge">Optional</span></label>
+          <textarea class="form-textarea" id="pastSurgeries" placeholder="E.g. Appendectomy (2018), Knee replacement (2021) — include year if possible"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ongoing Treatments / Therapies <span class="optional-badge">Optional</span></label>
+          <textarea class="form-textarea" id="ongoingTreatments" placeholder="E.g. Chemotherapy for breast cancer (2023 onwards), Physiotherapy for back pain"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mental Health Conditions <span class="optional-badge">Optional</span></label>
+          <textarea class="form-textarea" id="mentalHealth" placeholder="E.g. Anxiety disorder (on medication), Depression (under treatment)"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Family Medical History <span class="optional-badge">Optional</span></label>
+          <textarea class="form-textarea" id="familyHistory" placeholder="E.g. Father: Diabetes, Heart disease. Mother: Hypertension"></textarea>
+        </div>
+        <hr class="contact-sep">
+        <div class="contact-label">Your Family Doctor / Regular Doctor</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Doctor Name <span class="optional-badge">Optional</span></label>
+            <input type="text" class="form-input" id="doctorName" placeholder="E.g. Dr. Suresh Reddy">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Doctor's Phone <span class="optional-badge">Optional</span></label>
+            <input type="tel" class="form-input" id="doctorPhone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hospital / Clinic Name <span class="optional-badge">Optional</span></label>
+          <input type="text" class="form-input" id="doctorHospital" placeholder="E.g. Ramesh Hospitals, Rajamahendravaram">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Insurance Provider <span class="optional-badge">Optional</span></label>
+            <input type="text" class="form-input" id="insuranceProvider" placeholder="E.g. Star Health, ICICI Lombard">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Policy Number <span class="optional-badge">Optional</span></label>
+            <input type="text" class="form-input" id="policyNumber" placeholder="E.g. POL-123456789">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-back" onclick="goStep(3)">← Back</button>
+      <button class="btn-next" onclick="goStep(5)">Review My Profile →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: REVIEW & SUBMIT -->
+  <div class="step-page" id="step5">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon blue">✅</div>
+        <div class="section-head-text">
+          <h3>Review Your Profile</h3>
+          <p>Check everything before creating your emergency profile</p>
+        </div>
+      </div>
+      <div class="section-body" id="reviewBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-back" onclick="goStep(4)">← Edit Info</button>
+      <button class="btn-next green" id="submitBtn" onclick="submitProfile()">
+        <span id="submitText">🛡️ Create My Emergency Profile</span>
+        <div class="spinner-sm" id="submitSpinner"></div>
+      </button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const { auth, db } = initFirebase();
+let currentUser = null, userEmId = null;
+
+// ── Auth guard ──
+requireAuth(auth).then(async user => {
+  currentUser = user;
+  const uDoc = await db.collection('users').doc(user.uid).get();
+  if (uDoc.exists) {
+    const d = uDoc.data();
+    userEmId = d.emId;
+    const name = d.fullName || user.displayName || 'User';
+    document.getElementById('userName').textContent = name;
+    document.getElementById('userAv').textContent = name.charAt(0).toUpperCase();
+    // Pre-fill name
+    document.getElementById('fullName').value = name;
+    // Check if profile already complete
+    if (d.profileComplete && !new URLSearchParams(location.search).has('new')) {
+      window.location.href = 'dashboard.html';
+    }
+  }
+});
+
+// Set max DOB to today
+document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+
+// ── Step navigation ──
+let currentStep = 1;
+const stepTitles = [
+  'Step 1 of 5 — Personal Information',
+  'Step 2 of 5 — Emergency Contacts',
+  'Step 3 of 5 — Medical Summary',
+  'Step 4 of 5 — Medical History (Hospital)',
+  'Step 5 of 5 — Review & Submit'
+];
+const stepPct = ['20%','40%','60%','80%','100%'];
+
+function goStep(n) {
+  if (n > currentStep) {
+    if (!validateStep(currentStep)) return;
+  }
+  document.querySelectorAll('.step-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  // Update stepper
+  for (let i = 1; i <= 5; i++) {
+    const dot = document.getElementById('dot' + i);
+    const lbl = document.getElementById('lbl' + i);
+    dot.classList.remove('done','active');
+    lbl.classList.remove('done','active');
+    if (i < n) { dot.classList.add('done'); lbl.classList.add('done'); }
+    else if (i === n) { dot.classList.add('active'); lbl.classList.add('active'); }
+  }
+  document.getElementById('stepTitle').textContent = stepTitles[n - 1];
+  document.getElementById('stepPercent').textContent = stepPct[n - 1] + ' complete';
+  currentStep = n;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (n === 5) buildReview();
+}
+
+function validateStep(n) {
+  const required = {
+    1: [
+      {id:'fullName',   msg:'Please enter your full name'},
+      {id:'dob',        msg:'Please enter your date of birth'},
+      {id:'gender',     msg:'Please select your gender'},
+      {id:'bloodGroup', msg:'Please select your blood group'},
+      {id:'address',    msg:'Please enter your home address'},
+      {id:'city',       msg:'Please enter your city'},
+    ],
+    2: [
+      {id:'ec1Name',    msg:'Please enter your primary contact\'s name'},
+      {id:'ec1Relation',msg:'Please select the relationship'},
+      {id:'ec1Phone',   msg:'Please enter the phone number'},
+    ],
+    3: [
+      {id:'bloodPressure',msg:'Please select blood pressure status'},
+      {id:'sugarLevel',   msg:'Please select diabetes/sugar status'},
+      {id:'allergies',    msg:'Please enter known allergies (write "None" if none)'},
+    ]
+  };
+  if (!required[n]) return true;
+  for (const f of required[n]) {
+    const el = document.getElementById(f.id);
+    if (!el.value.trim()) {
+      el.style.borderColor = '#EF4444';
+      el.focus();
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      showToast(f.msg, 'error');
+      setTimeout(() => el.style.borderColor = '', 2000);
+      return false;
+    }
+  }
+  return true;
+}
+
+// ── Build review ──
+function rv(id) {
+  const el = document.getElementById(id);
+  return el ? (el.value.trim() || '<em style="color:#94A3B8">Not provided</em>') : '<em style="color:#94A3B8">Not provided</em>';
+}
+function reviewRow(key, val) {
+  return `<div class="review-row"><div class="review-key">${key}</div><div class="review-val">${val || '<em style="color:#94A3B8">Not provided</em>'}</div></div>`;
+}
+function buildReview() {
+  const b = document.getElementById('reviewBody');
+  b.innerHTML = `
+    <div class="review-section">
+      <h4>👤 Personal Information <span class="vis-note vis-public" style="font-size:10px;">🌐 Public</span></h4>
+      ${reviewRow('Full Name', rv('fullName'))}
+      ${reviewRow('Date of Birth', rv('dob'))}
+      ${reviewRow('Gender', rv('gender'))}
+      ${reviewRow('Blood Group', rv('bloodGroup'))}
+      ${reviewRow('Home Address', rv('address') + ', ' + rv('city') + ', ' + rv('state') + ' - ' + rv('pin'))}
+      ${reviewRow('ABHA Number', rv('abhaNumber'))}
+    </div>
+    <div class="review-section">
+      <h4>📞 Emergency Contacts <span class="vis-note vis-public" style="font-size:10px;">🌐 Public</span></h4>
+      ${reviewRow('Primary Contact', rv('ec1Name') + ' (' + rv('ec1Relation') + ') — ' + rv('ec1Phone'))}
+      ${reviewRow('Primary Profession', rv('ec1Profession'))}
+      ${reviewRow('Primary Address', rv('ec1Address'))}
+      ${reviewRow('Secondary Contact', rv('ec2Name') ? rv('ec2Name') + ' (' + rv('ec2Relation') + ') — ' + rv('ec2Phone') : '<em style="color:#94A3B8">Not provided</em>')}
+    </div>
+    <div class="review-section">
+      <h4>🩺 Medical Summary <span class="vis-note vis-public" style="font-size:10px;">🌐 Public</span></h4>
+      ${reviewRow('Blood Pressure', rv('bloodPressure'))}
+      ${reviewRow('Sugar Level', rv('sugarLevel'))}
+      ${reviewRow('Allergies', rv('allergies'))}
+      ${reviewRow('Current Medications', rv('currentMedications'))}
+      ${reviewRow('Major Health Issues', rv('majorHealthIssues'))}
+    </div>
+    <div class="review-section">
+      <h4>📋 Medical History <span class="vis-note vis-hospital" style="font-size:10px;">🏥 Hospital Only</span></h4>
+      ${reviewRow('Past Surgeries', rv('pastSurgeries'))}
+      ${reviewRow('Ongoing Treatments', rv('ongoingTreatments'))}
+      ${reviewRow('Mental Health', rv('mentalHealth'))}
+      ${reviewRow('Family History', rv('familyHistory'))}
+      ${reviewRow('Family Doctor', rv('doctorName') + (document.getElementById('doctorPhone').value ? ' — ' + rv('doctorPhone') : ''))}
+      ${reviewRow('Insurance', rv('insuranceProvider') + (document.getElementById('policyNumber').value ? ' / ' + rv('policyNumber') : ''))}
+    </div>
+  `;
+}
+
+// ── Submit profile ──
+async function submitProfile() {
+  if (!currentUser || !userEmId) { showToast('Session expired. Please refresh.', 'error'); return; }
+  document.getElementById('submitText').textContent = 'Creating profile...';
+  document.getElementById('submitSpinner').style.display = 'block';
+  document.getElementById('submitBtn').disabled = true;
+
+  const data = {
+    emId: userEmId,
+    userId: currentUser.uid,
+    // Personal
+    fullName:    document.getElementById('fullName').value.trim(),
+    dob:         document.getElementById('dob').value,
+    gender:      document.getElementById('gender').value,
+    bloodGroup:  document.getElementById('bloodGroup').value,
+    abhaNumber:  document.getElementById('abhaNumber').value.trim(),
+    address:     document.getElementById('address').value.trim(),
+    city:        document.getElementById('city').value.trim(),
+    state:       document.getElementById('state').value.trim(),
+    pin:         document.getElementById('pin').value.trim(),
+    // Emergency Contacts
+    ec1Name:      document.getElementById('ec1Name').value.trim(),
+    ec1Relation:  document.getElementById('ec1Relation').value,
+    ec1Phone:     document.getElementById('ec1Phone').value.trim(),
+    ec1Profession:document.getElementById('ec1Profession').value.trim(),
+    ec1Address:   document.getElementById('ec1Address').value.trim(),
+    ec2Name:      document.getElementById('ec2Name').value.trim(),
+    ec2Relation:  document.getElementById('ec2Relation').value,
+    ec2Phone:     document.getElementById('ec2Phone').value.trim(),
+    ec2Profession:document.getElementById('ec2Profession').value.trim(),
+    // Medical Summary (Public)
+    bloodPressure:     document.getElementById('bloodPressure').value,
+    sugarLevel:        document.getElementById('sugarLevel').value,
+    allergies:         document.getElementById('allergies').value.trim(),
+    currentMedications:document.getElementById('currentMedications').value.trim(),
+    majorHealthIssues: document.getElementById('majorHealthIssues').value.trim(),
+    // Medical History (Hospital)
+    pastSurgeries:     document.getElementById('pastSurgeries').value.trim(),
+    ongoingTreatments: document.getElementById('ongoingTreatments').value.trim(),
+    mentalHealth:      document.getElementById('mentalHealth').value.trim(),
+    familyHistory:     document.getElementById('familyHistory').value.trim(),
+    doctorName:        document.getElementById('doctorName').value.trim(),
+    doctorPhone:       document.getElementById('doctorPhone').value.trim(),
+    doctorHospital:    document.getElementById('doctorHospital').value.trim(),
+    insuranceProvider: document.getElementById('insuranceProvider').value.trim(),
+    policyNumber:      document.getElementById('policyNumber').value.trim(),
+    updatedAt:         firebase.firestore.FieldValue.serverTimestamp(),
+    profileComplete:   true
+  };
+
+  try {
+    await db.collection('profiles').doc(userEmId).set(data, {merge:true});
+    await db.collection('users').doc(currentUser.uid).update({
+      profileComplete: true,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    // Show success
+    document.getElementById('stepperWrap').style.display = 'none';
+    document.querySelectorAll('.step-page').forEach(p => p.style.display = 'none');
+    const profileUrl = window.location.origin + '/profile.html?id=' + userEmId;
+    document.getElementById('successEmId').textContent = userEmId;
+    document.getElementById('shareUrl').textContent = profileUrl;
+    document.getElementById('shareUrl').dataset.url = profileUrl;
+    document.getElementById('successPage').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+
+  } catch(err) {
+    document.getElementById('submitText').textContent = '🛡️ Create My Emergency Profile';
+    document.getElementById('submitSpinner').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
+    showToast('Error saving profile: ' + err.message, 'error');
+  }
+}
+
+function copyLink() {
+  const url = document.getElementById('shareUrl').dataset.url || document.getElementById('shareUrl').textContent;
+  navigator.clipboard.writeText(url).then(() => showToast('Link copied to clipboard!'));
+}
+</script>
+</body>
+</html>

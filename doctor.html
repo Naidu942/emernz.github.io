@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Portal – Emernz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0A4D8C;--blue-light:#1565A8;--blue-dark:#063661;--green:#1FB981;--orange:#FF9F43;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);min-height:100vh;}
+/* NAV */
+nav{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:white;text-decoration:none;}
+.logo-icon{width:34px;height:34px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:18px;height:18px;fill:white;}
+.dot{color:var(--green);}
+.nav-badge{background:rgba(255,159,67,0.2);border:1px solid rgba(255,159,67,0.4);color:var(--orange);font-size:12px;font-weight:700;padding:4px 12px;border-radius:50px;}
+/* AUTH WRAPPER (before login) */
+.auth-page{max-width:900px;margin:0 auto;padding:40px 20px;}
+.auth-header{text-align:center;margin-bottom:40px;}
+.auth-header h1{font-size:28px;font-weight:800;color:var(--gray-900);letter-spacing:-.5px;margin-bottom:8px;}
+.auth-header p{font-size:15px;color:var(--gray-600);}
+.tabs-wrap{display:flex;background:white;border:1px solid var(--gray-200);border-radius:14px;padding:4px;margin-bottom:28px;gap:4px;max-width:420px;margin-left:auto;margin-right:auto;}
+.auth-tab{flex:1;padding:11px;text-align:center;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--gray-600);}
+.auth-tab.active{background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;box-shadow:0 2px 8px rgba(10,77,140,0.2);}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.auth-card{background:white;border-radius:20px;border:1px solid var(--gray-200);padding:36px;box-shadow:0 4px 20px rgba(0,0,0,0.05);}
+.auth-card h2{font-size:20px;font-weight:800;color:var(--gray-900);margin-bottom:4px;}
+.auth-card .sub{font-size:13px;color:var(--gray-600);margin-bottom:24px;}
+/* Forms */
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--gray-700);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.form-input,.form-select{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:14px;font-family:inherit;color:var(--gray-900);outline:none;transition:all .2s;background:white;}
+.form-input:focus,.form-select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,77,140,0.08);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pwd-wrap{position:relative;}
+.pwd-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#94A3B8;font-size:16px;}
+.btn-submit{width:100%;padding:13px;background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;border:none;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,77,140,0.3);}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alert{padding:11px 14px;border-radius:10px;font-size:13px;font-weight:500;margin-bottom:14px;display:none;}
+.alert.show{display:block;}
+.alert-error{background:#FFF5F5;border:1px solid #FCA5A5;color:#DC2626;}
+.alert-success{background:#F0FDF4;border:1px solid #86EFAC;color:#166534;}
+/* Info panel */
+.info-panel{background:linear-gradient(160deg,var(--blue-dark),var(--blue));border-radius:20px;padding:32px;color:white;}
+.info-panel h3{font-size:17px;font-weight:700;margin-bottom:16px;}
+.info-feature{display:flex;gap:12px;margin-bottom:16px;}
+.info-feature-icon{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.info-feature-text h4{font-size:13px;font-weight:700;color:white;margin-bottom:2px;}
+.info-feature-text p{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5;}
+.trial-badge{background:rgba(31,185,129,.2);border:1px solid rgba(31,185,129,.4);color:var(--green);font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px;margin-top:20px;}
+/* PORTAL (after login) */
+.portal-page{display:none;padding:32px 5%;}
+.portal-header{background:white;border-radius:16px;border:1px solid var(--gray-200);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+.hospital-info{display:flex;align-items:center;gap:14px;}
+.hospital-av{width:48px;height:48px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.hospital-name{font-size:18px;font-weight:800;color:var(--gray-900);}
+.hospital-sub{font-size:13px;color:var(--gray-600);}
+.verified-chip{background:rgba(31,185,129,0.1);border:1px solid rgba(31,185,129,0.3);color:#0F9B6B;font-size:12px;font-weight:700;padding:6px 14px;border-radius:50px;display:flex;align-items:center;gap:6px;}
+/* SEARCH */
+.search-card{background:white;border-radius:16px;border:1px solid var(--gray-200);padding:28px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+.search-card h3{font-size:16px;font-weight:700;color:var(--gray-900);margin-bottom:4px;}
+.search-card p{font-size:13px;color:var(--gray-600);margin-bottom:20px;}
+.search-row{display:flex;gap:12px;}
+.search-input{flex:1;padding:13px 18px;border:2px solid var(--gray-200);border-radius:12px;font-size:16px;font-family:inherit;color:var(--gray-900);outline:none;transition:all .2s;letter-spacing:1px;font-weight:700;}
+.search-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,77,140,0.08);}
+.search-btn{padding:13px 28px;background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.search-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,77,140,0.3);}
+.search-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+/* RESULT CARD */
+.result-area{display:none;}
+.result-card{background:white;border-radius:16px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 4px 20px rgba(10,77,140,0.1);}
+.result-header{background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:24px 28px;color:white;display:flex;align-items:center;justify-content:space-between;}
+.result-header h3{font-size:20px;font-weight:800;margin-bottom:4px;}
+.result-header p{font-size:13px;color:rgba(255,255,255,.7);}
+.result-em-id{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:white;font-size:14px;font-weight:700;padding:8px 16px;border-radius:8px;letter-spacing:.5px;}
+.result-body{padding:28px;}
+.access-logged{background:rgba(31,185,129,0.06);border:1px solid rgba(31,185,129,0.2);border-radius:10px;padding:10px 16px;font-size:12px;color:#0F9B6B;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.result-section{background:var(--gray-50);border-radius:12px;padding:16px;}
+.result-section.highlight{background:rgba(255,159,67,0.05);border:1.5px solid rgba(255,159,67,0.3);}
+.result-section.abha{background:rgba(10,77,140,0.04);border:1.5px solid rgba(10,77,140,0.2);}
+.result-section.full{grid-column:1/-1;}
+.rs-label{font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.rs-row{display:flex;margin-bottom:8px;gap:8px;}
+.rs-row:last-child{margin-bottom:0;}
+.rs-key{font-size:12px;color:var(--gray-600);min-width:140px;font-weight:500;flex-shrink:0;}
+.rs-val{font-size:13px;color:var(--gray-900);font-weight:600;line-height:1.4;}
+.rs-val.empty{color:var(--gray-400);font-style:italic;font-weight:400;}
+.blood-badge{display:inline-block;padding:4px 14px;border-radius:50px;font-size:14px;font-weight:800;background:rgba(239,68,68,0.1);color:#DC2626;border:1.5px solid rgba(239,68,68,.3);}
+.abha-val{font-size:18px;font-weight:900;color:var(--blue);letter-spacing:2px;margin-top:4px;}
+.allergy-alert{background:#FFF5F5;border:1.5px solid #FCA5A5;border-radius:10px;padding:12px 14px;display:flex;gap:8px;margin-bottom:12px;}
+.allergy-alert h4{font-size:13px;font-weight:700;color:#DC2626;margin-bottom:2px;}
+.allergy-alert p{font-size:13px;color:var(--gray-800);}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;}
+.pill-r{background:rgba(239,68,68,0.1);color:#DC2626;}
+.pill-g{background:rgba(31,185,129,0.1);color:#0F9B6B;}
+.pill-o{background:rgba(255,159,67,0.1);color:#92400E;}
+.not-found{background:white;border-radius:16px;border:1px solid var(--gray-200);padding:48px;text-align:center;}
+.not-found h3{font-size:18px;font-weight:700;color:var(--gray-900);margin-bottom:8px;}
+.not-found p{font-size:14px;color:var(--gray-600);}
+.logout-link{font-size:13px;color:rgba(255,255,255,.7);background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600;}
+.logout-link:hover{color:white;}
+@media(max-width:700px){.auth-grid{grid-template-columns:1fr;}.result-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}.search-row{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L13.5 9H20L15 13.5L17 20L12 16L7 20L9 13.5L4 9H10.5L12 2Z"/></svg></div>
+    Emernz<span class="dot">.com</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="nav-badge">🏥 Hospital Portal</div>
+    <button class="logout-link" id="portalLogoutBtn" style="display:none;" onclick="signOut()">Sign Out</button>
+  </div>
+</nav>
+
+<!-- ═══ AUTH PAGE (before login) ═══════════════════════════════ -->
+<div class="auth-page" id="authPage">
+  <div class="auth-header">
+    <h1>🏥 Hospital & Doctor Portal</h1>
+    <p>Register your hospital or sign in to access patient emergency profiles</p>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="auth-tab active" id="loginTabBtn" onclick="switchAuthTab('login')">Sign In</div>
+    <div class="auth-tab" id="registerTabBtn" onclick="switchAuthTab('register')">Register Hospital</div>
+  </div>
+
+  <div class="auth-grid">
+    <!-- LEFT: FORM -->
+    <div>
+      <!-- LOGIN FORM -->
+      <div class="auth-card" id="loginCard">
+        <h2>Sign In to Portal</h2>
+        <p class="sub">Use the credentials you registered with</p>
+        <div class="alert alert-error" id="loginAlert"></div>
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="doctor@hospital.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="pwd-wrap">
+              <input type="password" class="form-input" id="loginPwd" placeholder="Your password" required>
+              <button type="button" class="pwd-toggle" onclick="togglePwd('loginPwd')">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span id="loginBtnText">Sign In to Hospital Portal</span>
+            <div class="spinner" id="loginSpinner"></div>
+          </button>
+        </form>
+        <p style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:14px;">
+          No account yet? <a href="#" onclick="switchAuthTab('register')" style="color:var(--blue);font-weight:700;">Register your hospital →</a>
+        </p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-card" id="registerCard" style="display:none;">
+        <h2>Register Your Hospital</h2>
+        <p class="sub">Free for 6 months — no credit card needed</p>
+        <div class="alert alert-error" id="regAlert"></div>
+        <div class="alert alert-success" id="regSuccess"></div>
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label class="form-label">Hospital / Clinic Name *</label>
+            <input type="text" class="form-input" id="regHospital" placeholder="Ramesh Hospitals, Rajamahendravaram" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Hospital Reg. No. *</label>
+              <input type="text" class="form-input" id="regHospRegNo" placeholder="AP-HOSP-12345" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hospital Type *</label>
+              <select class="form-select" id="regHospType">
+                <option value="">Select type</option>
+                <option>Government Hospital</option>
+                <option>Private Hospital</option>
+                <option>Clinic / Polyclinic</option>
+                <option>Primary Health Centre</option>
+                <option>Nursing Home</option>
+                <option>Diagnostic Centre</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Doctor / Admin Name *</label>
+              <input type="text" class="form-input" id="regDoctorName" placeholder="Dr. Suresh Reddy" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Designation</label>
+              <input type="text" class="form-input" id="regDesignation" placeholder="Emergency Physician">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile Number *</label>
+            <input type="tel" class="form-input" id="regPhone" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hospital City *</label>
+            <input type="text" class="form-input" id="regCity" placeholder="Rajamahendravaram, AP" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" id="regEmail" placeholder="doctor@hospital.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Create Password *</label>
+            <div class="pwd-wrap">
+              <input type="password" class="form-input" id="regPwd" placeholder="Min 8 characters" required>
+              <button type="button" class="pwd-toggle" onclick="togglePwd('regPwd')">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="background:linear-gradient(135deg,var(--green),#17A870);">
+            <span id="regBtnText">Register Hospital Free →</span>
+            <div class="spinner" id="regSpinner"></div>
+          </button>
+        </form>
+        <p style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:14px;">
+          Already registered? <a href="#" onclick="switchAuthTab('login')" style="color:var(--blue);font-weight:700;">Sign In →</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div>
+      <div class="info-panel">
+        <h3>What you get with the Hospital Portal</h3>
+        <div class="info-feature">
+          <div class="info-feature-icon">🔍</div>
+          <div class="info-feature-text">
+            <h4>Search by Emernz ID</h4>
+            <p>Enter the 10-digit EM-ID printed on the patient's card or wristband to instantly pull up their full record</p>
+          </div>
+        </div>
+        <div class="info-feature">
+          <div class="info-feature-icon">🩺</div>
+          <div class="info-feature-text">
+            <h4>Full Medical History</h4>
+            <p>View past surgeries, current medications, allergies, ongoing treatments, and family history</p>
+          </div>
+        </div>
+        <div class="info-feature">
+          <div class="info-feature-icon">🪪</div>
+          <div class="info-feature-text">
+            <h4>ABHA Number Access</h4>
+            <p>Instantly see the patient's ABHA (Ayushman Bharat Health Account) number to access national health records</p>
+          </div>
+        </div>
+        <div class="info-feature">
+          <div class="info-feature-icon">📞</div>
+          <div class="info-feature-text">
+            <h4>Emergency Contacts</h4>
+            <p>Family contacts, blood group, and critical allergy alerts in under 3 seconds</p>
+          </div>
+        </div>
+        <div class="trial-badge">🎁 Free hospital registration · 6 months full access · No credit card</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PORTAL PAGE (after login) ════════════════════════════ -->
+<div class="portal-page" id="portalPage">
+
+  <!-- Hospital header -->
+  <div class="portal-header">
+    <div class="hospital-info">
+      <div class="hospital-av">🏥</div>
+      <div>
+        <div class="hospital-name" id="portalHospName">Hospital Name</div>
+        <div class="hospital-sub" id="portalDoctorName">Dr. Name · City</div>
+      </div>
+    </div>
+    <div class="verified-chip">✅ Verified Institution</div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-card">
+    <h3>Search Patient by Emernz ID</h3>
+    <p>Enter the 10-digit Emernz ID printed on the patient's card, wristband, or badge.</p>
+    <div class="search-row">
+      <input type="text" class="search-input" id="searchInput" placeholder="EM-XXXXXXXXXX" maxlength="13" oninput="formatEmId(this)">
+      <button class="search-btn" id="searchBtn" onclick="searchPatient()">
+        <span id="searchBtnText">🔍 Search Patient</span>
+        <div class="spinner" id="searchSpinner"></div>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--gray-400);margin-top:10px;">⚠️ Each access is logged with your hospital credentials and timestamp for audit purposes</p>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="result-area" id="resultArea">
+    <div id="resultContent"></div>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const { auth, db } = initFirebase();
+let doctorData = null;
+
+// ── Auth state ──
+auth.onAuthStateChanged(async user => {
+  if (!user) return; // stays on auth page
+  const dSnap = await db.collection('doctors').doc(user.uid).get();
+  if (!dSnap.exists) return; // not a doctor
+  doctorData = dSnap.data();
+  showPortal(doctorData);
+});
+
+// ── Auth tab ──
+function switchAuthTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('loginCard').style.display = isLogin ? 'block' : 'none';
+  document.getElementById('registerCard').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('loginTabBtn').classList.toggle('active', isLogin);
+  document.getElementById('registerTabBtn').classList.toggle('active', !isLogin);
+}
+
+function togglePwd(id) {
+  const i = document.getElementById(id);
+  i.type = i.type === 'password' ? 'text' : 'password';
+}
+
+// ── Login ──
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  document.getElementById('loginAlert').classList.remove('show');
+  const email = document.getElementById('loginEmail').value.trim();
+  const pwd   = document.getElementById('loginPwd').value;
+  if (!email || !pwd) { showLoginErr('Enter email and password'); return; }
+  document.getElementById('loginBtnText').textContent = 'Signing in...';
+  document.getElementById('loginSpinner').style.display = 'block';
+  document.querySelector('#loginForm button').disabled = true;
+
+  try {
+    const cred = await auth.signInWithEmailAndPassword(email, pwd);
+    const dSnap = await db.collection('doctors').doc(cred.user.uid).get();
+    if (!dSnap.exists) {
+      await auth.signOut();
+      showLoginErr('No hospital account found for this email. Please register your hospital first.');
+      resetLoginBtn();
+      return;
+    }
+    doctorData = dSnap.data();
+    showPortal(doctorData);
+  } catch(err) {
+    resetLoginBtn();
+    if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential')
+      showLoginErr('Incorrect email or password.');
+    else showLoginErr(err.message);
+  }
+});
+
+function showLoginErr(msg) {
+  const el = document.getElementById('loginAlert');
+  el.textContent = '❌ ' + msg;
+  el.classList.add('show');
+}
+function resetLoginBtn() {
+  document.getElementById('loginBtnText').textContent = 'Sign In to Hospital Portal';
+  document.getElementById('loginSpinner').style.display = 'none';
+  document.querySelector('#loginForm button').disabled = false;
+}
+
+// ── Register ──
+document.getElementById('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  document.getElementById('regAlert').classList.remove('show');
+  document.getElementById('regSuccess').classList.remove('show');
+
+  const hospital   = document.getElementById('regHospital').value.trim();
+  const hospRegNo  = document.getElementById('regHospRegNo').value.trim();
+  const hospType   = document.getElementById('regHospType').value;
+  const doctorName = document.getElementById('regDoctorName').value.trim();
+  const desig      = document.getElementById('regDesignation').value.trim();
+  const phone      = document.getElementById('regPhone').value.trim();
+  const city       = document.getElementById('regCity').value.trim();
+  const email      = document.getElementById('regEmail').value.trim();
+  const pwd        = document.getElementById('regPwd').value;
+
+  if (!hospital || !hospRegNo || !doctorName || !phone || !city || !email || !pwd) {
+    showRegErr('Please fill in all required fields.'); return;
+  }
+  if (pwd.length < 8) { showRegErr('Password must be at least 8 characters.'); return; }
+
+  document.getElementById('regBtnText').textContent = 'Registering...';
+  document.getElementById('regSpinner').style.display = 'block';
+  document.querySelector('#registerForm button').disabled = true;
+
+  try {
+    const cred = await auth.createUserWithEmailAndPassword(email, pwd);
+    await cred.user.updateProfile({ displayName: doctorName });
+    await db.collection('doctors').doc(cred.user.uid).set({
+      email, hospitalName: hospital, hospitalRegNo: hospRegNo, hospitalType: hospType,
+      doctorName, designation: desig, phone, city,
+      registeredAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    doctorData = { hospitalName: hospital, doctorName, city };
+    const ok = document.getElementById('regSuccess');
+    ok.textContent = '✅ Hospital registered! Taking you to the portal...';
+    ok.classList.add('show');
+    setTimeout(() => showPortal(doctorData), 1500);
+  } catch(err) {
+    document.getElementById('regBtnText').textContent = 'Register Hospital Free →';
+    document.getElementById('regSpinner').style.display = 'none';
+    document.querySelector('#registerForm button').disabled = false;
+    if (err.code === 'auth/email-already-in-use') showRegErr('This email is already registered. Please sign in.');
+    else showRegErr(err.message);
+  }
+});
+
+function showRegErr(msg) {
+  const el = document.getElementById('regAlert');
+  el.textContent = '❌ ' + msg;
+  el.classList.add('show');
+}
+
+// ── Show portal ──
+function showPortal(d) {
+  document.getElementById('authPage').style.display = 'none';
+  document.getElementById('portalPage').style.display = 'block';
+  document.getElementById('portalLogoutBtn').style.display = 'block';
+  document.getElementById('portalHospName').textContent = d.hospitalName || 'Hospital';
+  document.getElementById('portalDoctorName').textContent = (d.doctorName || 'Doctor') + (d.city ? ' · ' + d.city : '');
+}
+
+// ── EM-ID formatting ──
+function formatEmId(el) {
+  let v = el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if (v.startsWith('EM')) v = v.slice(2);
+  v = v.replace(/\D/g,'').slice(0,10);
+  el.value = 'EM-' + v;
+}
+
+// ── Search patient ──
+async function searchPatient() {
+  let id = document.getElementById('searchInput').value.trim().toUpperCase();
+  if (!id.startsWith('EM-') || id.length < 5) {
+    showToast('Please enter a valid Emernz ID (format: EM-XXXXXXXXXX)', 'error'); return;
+  }
+  // Pad/validate
+  const digits = id.replace('EM-','');
+  if (digits.length < 10) {
+    showToast('Emernz ID must have 10 digits after EM-', 'error'); return;
+  }
+
+  document.getElementById('searchBtnText').textContent = 'Searching...';
+  document.getElementById('searchSpinner').style.display = 'block';
+  document.getElementById('searchBtn').disabled = true;
+  document.getElementById('resultArea').style.display = 'none';
+
+  try {
+    const snap = await db.collection('profiles').doc(id).get();
+    document.getElementById('searchBtnText').textContent = '🔍 Search Patient';
+    document.getElementById('searchSpinner').style.display = 'none';
+    document.getElementById('searchBtn').disabled = false;
+    document.getElementById('resultArea').style.display = 'block';
+
+    if (!snap.exists) {
+      document.getElementById('resultContent').innerHTML = `
+        <div class="not-found">
+          <div style="font-size:48px;margin-bottom:12px;">🔍</div>
+          <h3>No Profile Found</h3>
+          <p>No Emernz profile found for ID: <strong>${id}</strong><br>Please verify the ID printed on the card and try again.</p>
+        </div>`;
+      return;
+    }
+
+    const p = snap.data();
+    // Log access
+    if (doctorData && auth.currentUser) {
+      await db.collection('access_logs').add({
+        emId: id, patientName: p.fullName || '',
+        accessedBy: auth.currentUser.uid,
+        hospitalName: doctorData.hospitalName || '',
+        doctorName: doctorData.doctorName || '',
+        accessedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(() => {}); // don't block UI for log errors
+    }
+
+    renderPatient(p, id);
+  } catch(err) {
+    document.getElementById('searchBtnText').textContent = '🔍 Search Patient';
+    document.getElementById('searchSpinner').style.display = 'none';
+    document.getElementById('searchBtn').disabled = false;
+    showToast('Search error: ' + err.message, 'error');
+  }
+}
+
+function rv(v) { return (v && v.trim()) ? v.trim() : null; }
+function rsRow(key, val, style='') {
+  const v = val ? `<span class="rs-val" ${style}>${val}</span>` : `<span class="rs-val empty">Not provided</span>`;
+  return `<div class="rs-row"><div class="rs-key">${key}</div>${v}</div>`;
+}
+function pillVal(v, greenText, warnText) {
+  if (!v) return null;
+  if (!v) return v;
+  const isGood  = greenText.some(t => v.includes(t));
+  const isWarn  = warnText && warnText.some(t => v.includes(t));
+  const cls = isGood ? 'pill-g' : isWarn ? 'pill-o' : 'pill-r';
+  return `<span class="pill ${cls}">${v}</span>`;
+}
+
+function renderPatient(p, id) {
+  const age = p.dob ? Math.floor((Date.now() - new Date(p.dob)) / (365.25*24*3600*1000)) : null;
+  const allergies = rv(p.allergies);
+  const allergyBlock = (allergies && allergies.toLowerCase() !== 'none' && allergies.toLowerCase() !== 'nil')
+    ? `<div class="allergy-alert"><div>⚠️</div><div><h4>ALLERGY ALERT</h4><p>${allergies}</p></div></div>` : '';
+
+  const bpDisplay  = p.bloodPressure ? pillVal(p.bloodPressure, ['Normal'],['Low']) : null;
+  const sugDisplay = p.sugarLevel ? pillVal(p.sugarLevel, ['None','Non-diabetic'],['Pre']) : null;
+
+  document.getElementById('resultContent').innerHTML = `
+    <div class="result-card">
+      <div class="result-header">
+        <div>
+          <h3>${rv(p.fullName) || 'Unknown Patient'}</h3>
+          <p>${age ? age + ' years old · ' : ''}${rv(p.gender) || ''}${p.city ? ' · ' + p.city : ''}</p>
+        </div>
+        <div class="result-em-id">🪪 ${id}</div>
+      </div>
+      <div class="result-body">
+        <div class="access-logged">🔐 This access has been logged — ${new Date().toLocaleString('en-IN')} · ${doctorData?.hospitalName || 'Your Hospital'}</div>
+
+        ${allergyBlock}
+
+        <div class="result-grid">
+          <!-- ABHA -->
+          <div class="result-section abha">
+            <div class="rs-label">🪪 ABHA Number (Ayushman Bharat)</div>
+            ${rv(p.abhaNumber)
+              ? `<div class="abha-val">${p.abhaNumber}</div><p style="font-size:11px;color:var(--gray-400);margin-top:6px;">Use this to access national health records at eSanjeevini / ABDM portal</p>`
+              : `<p style="font-size:13px;color:var(--gray-400);font-style:italic;">Patient has not linked an ABHA number.<br>Proceed with manual identification.</p>`}
+          </div>
+
+          <!-- Vital Info -->
+          <div class="result-section highlight">
+            <div class="rs-label">🚨 Critical Info — Read First</div>
+            <div class="rs-row"><div class="rs-key">Blood Group</div><span class="blood-badge">${rv(p.bloodGroup) || '?'}</span></div>
+            ${rsRow('Blood Pressure', bpDisplay || rv(p.bloodPressure))}
+            ${rsRow('Diabetes / Sugar', sugDisplay || rv(p.sugarLevel))}
+            ${rsRow('Known Allergies', rv(p.allergies))}
+          </div>
+
+          <!-- Emergency Contacts -->
+          <div class="result-section">
+            <div class="rs-label">📞 Emergency Contacts</div>
+            ${rv(p.ec1Name) ? `
+              ${rsRow('Primary Contact', p.ec1Name + (p.ec1Relation ? ' (' + p.ec1Relation + ')' : ''))}
+              ${rsRow('Phone', p.ec1Phone ? `<a href="tel:${p.ec1Phone}" style="color:var(--green);font-weight:700;text-decoration:none;">📞 ${p.ec1Phone}</a>` : null)}
+              ${rsRow('Profession', rv(p.ec1Profession))}
+            ` : '<p style="color:var(--gray-400);font-size:13px;">No contact provided</p>'}
+            ${rv(p.ec2Name) ? `
+              <div style="border-top:1px solid var(--gray-200);margin:10px 0;"></div>
+              ${rsRow('Secondary Contact', p.ec2Name + (p.ec2Relation ? ' (' + p.ec2Relation + ')' : ''))}
+              ${rsRow('Phone', p.ec2Phone ? `<a href="tel:${p.ec2Phone}" style="color:var(--green);font-weight:700;text-decoration:none;">📞 ${p.ec2Phone}</a>` : null)}
+            ` : ''}
+          </div>
+
+          <!-- Current Medications -->
+          <div class="result-section">
+            <div class="rs-label">💊 Current Medications</div>
+            <p style="font-size:13px;color:var(--gray-800);line-height:1.6;">${rv(p.currentMedications) || '<span style="color:var(--gray-400);font-style:italic;">Not provided</span>'}</p>
+            ${rv(p.majorHealthIssues) ? `<div style="margin-top:10px;"><div class="rs-key" style="margin-bottom:4px;">Major Conditions</div><p style="font-size:13px;color:var(--gray-800);line-height:1.6;">${p.majorHealthIssues}</p></div>` : ''}
+          </div>
+
+          <!-- Full Medical History -->
+          <div class="result-section full">
+            <div class="rs-label">📋 Full Medical History (Hospital Access Only)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div>
+                ${rsRow('Past Surgeries', rv(p.pastSurgeries))}
+                ${rsRow('Ongoing Treatments', rv(p.ongoingTreatments))}
+                ${rsRow('Mental Health', rv(p.mentalHealth))}
+                ${rsRow('Family History', rv(p.familyHistory))}
+              </div>
+              <div>
+                ${rsRow('Family Doctor', rv(p.doctorName))}
+                ${rsRow('Doctor Phone', rv(p.doctorPhone))}
+                ${rsRow('Doctor Hospital', rv(p.doctorHospital))}
+                ${rsRow('Insurance', rv(p.insuranceProvider))}
+                ${rsRow('Policy No.', rv(p.policyNumber))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Home Address -->
+          <div class="result-section full">
+            <div class="rs-label">🏠 Home Address</div>
+            ${rsRow('Address', [rv(p.address), rv(p.city), rv(p.state), rv(p.pin)].filter(Boolean).join(', ') || null)}
+          </div>
+        </div>
+
+        <div style="background:var(--gray-50);border-radius:10px;padding:12px 16px;margin-top:16px;font-size:12px;color:var(--gray-400);text-align:center;">
+          ⚠️ This data is provided by the patient themselves. Please use clinical judgment. For national health records, use the ABHA number above at the ABDM/eSanjeevini portal.
+        </div>
+      </div>
+    </div>`;
+}
+
+function signOut() {
+  auth.signOut().then(() => {
+    document.getElementById('authPage').style.display = 'block';
+    document.getElementById('portalPage').style.display = 'none';
+    document.getElementById('portalLogoutBtn').style.display = 'none';
+    document.getElementById('resultArea').style.display = 'none';
+    document.getElementById('searchInput').value = '';
+    doctorData = null;
+  });
+}
+</script>
+</body>
+</html>

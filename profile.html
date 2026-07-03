@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Profile – Emernz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0A4D8C;--blue-light:#1565A8;--blue-dark:#063661;--green:#1FB981;--orange:#FF9F43;--red:#EF4444;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);min-height:100vh;}
+/* TOP EMERGENCY BAR */
+.emergency-bar{background:linear-gradient(135deg,#DC2626,#EF4444);padding:12px 20px;text-align:center;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.85}}
+.emergency-bar p{color:white;font-size:14px;font-weight:700;letter-spacing:.5px;}
+/* HEADER */
+.header{background:linear-gradient(160deg,var(--blue-dark),var(--blue));padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.header-logo{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-weight:800;font-size:18px;}
+.logo-icon{width:32px;height:32px;background:rgba(255,255,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:16px;height:16px;fill:white;}
+.dot{color:var(--green);}
+.em-id-tag{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:white;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;letter-spacing:.5px;}
+/* MAIN */
+.main{max-width:540px;margin:0 auto;padding:20px 16px 60px;}
+/* LOADING / ERROR */
+.loading-state{text-align:center;padding:60px 20px;color:var(--gray-600);}
+.spinner-lg{width:40px;height:40px;border:3px solid var(--gray-200);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-state{text-align:center;padding:60px 20px;}
+.error-state h2{font-size:22px;font-weight:800;color:var(--gray-900);margin-bottom:8px;}
+.error-state p{color:var(--gray-600);font-size:14px;}
+/* PROFILE CARD */
+.profile-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(10,77,140,0.12);margin-bottom:16px;border:1px solid var(--gray-200);}
+.profile-top{background:linear-gradient(160deg,var(--blue-dark),var(--blue));padding:28px 24px;color:white;position:relative;}
+.profile-av{width:72px;height:72px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:white;border:3px solid rgba(255,255,255,0.3);margin-bottom:14px;}
+.profile-name{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px;}
+.profile-meta{font-size:13px;color:rgba(255,255,255,.7);}
+.profile-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.p-badge{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:50px;font-size:12px;font-weight:700;}
+.badge-blood{background:rgba(239,68,68,.2);color:#FCA5A5;border:1px solid rgba(239,68,68,.3);}
+.badge-id{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2);}
+/* INFO SECTIONS */
+.section{background:white;border-radius:16px;padding:20px;margin-bottom:12px;border:1px solid var(--gray-200);box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--gray-100);}
+.sec-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.sec-icon.blue{background:rgba(10,77,140,0.08);}
+.sec-icon.green{background:rgba(31,185,129,0.1);}
+.sec-icon.orange{background:rgba(255,159,67,0.1);}
+.sec-icon.red{background:rgba(239,68,68,0.08);}
+.sec-head-text h3{font-size:14px;font-weight:700;color:var(--gray-900);}
+.sec-head-text p{font-size:11px;color:var(--gray-400);}
+/* DATA ROWS */
+.data-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--gray-50);}
+.data-row:last-child{border:none;padding-bottom:0;}
+.data-key{font-size:12px;color:var(--gray-600);font-weight:600;min-width:130px;flex-shrink:0;padding-top:2px;}
+.data-val{font-size:14px;color:var(--gray-900);font-weight:600;line-height:1.5;}
+.data-val.empty{color:var(--gray-400);font-weight:400;font-style:italic;}
+/* CONTACT CARD */
+.contact-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+.contact-card:last-child{margin-bottom:0;}
+.cc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.cc-name{font-size:15px;font-weight:700;color:var(--gray-900);}
+.cc-rel{display:inline-block;background:rgba(10,77,140,0.08);color:var(--blue);font-size:11px;font-weight:700;padding:2px 8px;border-radius:50px;}
+.cc-info{font-size:12px;color:var(--gray-600);margin-top:2px;}
+.call-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:linear-gradient(135deg,var(--green),#17A870);color:white;border:none;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;margin-top:10px;transition:all .2s;}
+.call-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(31,185,129,0.4);}
+/* STATUS PILL */
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:50px;font-size:11px;font-weight:700;}
+.pill-normal{background:rgba(31,185,129,0.1);color:#0F9B6B;}
+.pill-warning{background:rgba(255,159,67,0.1);color:#92400E;}
+.pill-danger{background:rgba(239,68,68,0.08);color:#DC2626;}
+/* MEDICAL ALERT */
+.med-alert{background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:12px;padding:14px 16px;display:flex;gap:10px;margin-bottom:10px;}
+.med-alert-icon{font-size:20px;flex-shrink:0;}
+.med-alert-text h4{font-size:13px;font-weight:700;color:#DC2626;margin-bottom:2px;}
+.med-alert-text p{font-size:13px;color:var(--gray-700);}
+/* DOCTOR SECTION */
+.doctor-section{background:linear-gradient(135deg,rgba(10,77,140,0.04),rgba(31,185,129,0.04));border:1.5px solid var(--gray-200);border-radius:16px;padding:20px;margin-bottom:16px;text-align:center;}
+.doctor-section h3{font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:6px;}
+.doctor-section p{font-size:13px;color:var(--gray-600);margin-bottom:16px;}
+.btn-doctor{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;border:none;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;transition:all .2s;}
+.btn-doctor:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,77,140,0.3);}
+/* FOOTER */
+.profile-footer{text-align:center;padding:20px;font-size:12px;color:var(--gray-400);}
+.profile-footer a{color:var(--blue);font-weight:600;text-decoration:none;}
+.powered-by{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--gray-400);margin-top:8px;}
+/* LAST UPDATED */
+.updated-note{font-size:11px;color:var(--gray-400);text-align:center;margin-bottom:16px;}
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="emergency-bar">
+  <p>🚨 EMERGENCY MEDICAL PROFILE — Call the emergency contact below for immediate assistance</p>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <a href="index.html" class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L13.5 9H20L15 13.5L17 20L12 16L7 20L9 13.5L4 9H10.5L12 2Z"/></svg></div>
+    Emernz<span class="dot">.com</span>
+  </a>
+  <div class="em-id-tag" id="headerEmId">Loading...</div>
+</div>
+
+<div class="main">
+
+  <!-- LOADING STATE -->
+  <div class="loading-state" id="loadingState">
+    <div class="spinner-lg"></div>
+    <p>Loading emergency profile...</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div class="error-state" id="errorState" style="display:none;">
+    <div style="font-size:48px;margin-bottom:16px;">⚠️</div>
+    <h2>Profile Not Found</h2>
+    <p>The Emernz ID in this link is not registered or may have been removed.<br>Please contact Emernz support.</p>
+    <a href="index.html" style="display:inline-block;margin-top:20px;color:var(--blue);font-weight:700;">← Go to Emernz.com</a>
+  </div>
+
+  <!-- PROFILE CONTENT -->
+  <div id="profileContent" style="display:none;">
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-av" id="profileAv">?</div>
+        <div class="profile-name" id="profileName">Loading...</div>
+        <div class="profile-meta" id="profileMeta">Loading...</div>
+        <div class="profile-badges">
+          <div class="p-badge badge-blood" id="bloodBadge">🩸 --</div>
+          <div class="p-badge badge-id" id="emIdBadge">🪪 --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medical Alerts (allergies) -->
+    <div id="allergyAlert" style="display:none;">
+      <div class="med-alert">
+        <div class="med-alert-icon">⚠️</div>
+        <div class="med-alert-text">
+          <h4>ALLERGY ALERT</h4>
+          <p id="allergyText"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medical Summary -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-icon orange">🩺</div>
+        <div class="sec-head-text">
+          <h3>Medical Summary</h3>
+          <p>Key health information for first responders</p>
+        </div>
+      </div>
+      <div id="medSummary"></div>
+    </div>
+
+    <!-- Emergency Contacts -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-icon green">📞</div>
+        <div class="sec-head-text">
+          <h3>Emergency Contacts</h3>
+          <p>Tap the button below to call immediately</p>
+        </div>
+      </div>
+      <div id="contactsSection"></div>
+    </div>
+
+    <!-- Personal / Address -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-icon blue">🏠</div>
+        <div class="sec-head-text">
+          <h3>Additional Information</h3>
+          <p>Address and personal details</p>
+        </div>
+      </div>
+      <div id="additionalInfo"></div>
+    </div>
+
+    <div class="updated-note" id="updatedNote"></div>
+
+    <!-- Doctor Portal Access -->
+    <div class="doctor-section">
+      <h3>🏥 Are you a Medical Doctor?</h3>
+      <p>Verified hospital staff can log in to access the full medical history, ABHA number, past surgeries, and detailed health records of this patient.</p>
+      <a href="doctor.html" class="btn-doctor">Access Hospital Portal →</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="profile-footer">
+      <p>This profile is securely hosted by <a href="index.html">Emernz.com</a></p>
+      <div class="powered-by">
+        <span>🛡️</span>
+        <span>Emergency information provided by Emernz • Create your profile at <a href="register.html">emernz.com</a></span>
+      </div>
+    </div>
+
+  </div><!-- /profileContent -->
+
+</div><!-- /main -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const { auth, db } = initFirebase();
+
+// Get EM-ID from URL
+const params = new URLSearchParams(window.location.search);
+const emId = params.get('id');
+
+if (!emId) {
+  document.getElementById('loadingState').style.display = 'none';
+  document.getElementById('errorState').style.display = 'block';
+} else {
+  document.getElementById('headerEmId').textContent = emId;
+  loadProfile(emId);
+}
+
+async function loadProfile(id) {
+  try {
+    const snap = await db.collection('profiles').doc(id).get();
+    if (!snap.exists) {
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('errorState').style.display = 'block';
+      return;
+    }
+    const p = snap.data();
+    renderProfile(p);
+  } catch(err) {
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('errorState').style.display = 'block';
+  }
+}
+
+function calcAge(dob) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  const age = Math.floor((Date.now() - d.getTime()) / (365.25 * 24 * 3600 * 1000));
+  return isNaN(age) ? null : age;
+}
+
+function formatDate(dob) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  return d.toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'});
+}
+
+function val(v) {
+  return v && v.trim() ? v.trim() : null;
+}
+
+function dataRow(key, value, pillClass) {
+  if (!value) return `<div class="data-row"><div class="data-key">${key}</div><div class="data-val empty">Not provided</div></div>`;
+  const v = pillClass
+    ? `<span class="status-pill ${pillClass}">${value}</span>`
+    : `<span>${value}</span>`;
+  return `<div class="data-row"><div class="data-key">${key}</div><div class="data-val">${v}</div></div>`;
+}
+
+function bpPill(bp) {
+  if (!bp) return null;
+  if (bp.includes('High') || bp.includes('On Medication')) return 'pill-danger';
+  if (bp.includes('Low')) return 'pill-warning';
+  return 'pill-normal';
+}
+function sugarPill(s) {
+  if (!s) return null;
+  if (s.includes('None') || s.includes('Non-diabetic')) return 'pill-normal';
+  if (s.includes('Pre-diabetic')) return 'pill-warning';
+  return 'pill-danger';
+}
+
+function renderProfile(p) {
+  // Avatar
+  const name = val(p.fullName) || 'Unknown';
+  document.getElementById('profileAv').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('profileName').textContent = name;
+
+  // Meta
+  const age = calcAge(p.dob);
+  const gender = val(p.gender);
+  let meta = [];
+  if (age) meta.push(age + ' years old');
+  if (gender) meta.push(gender);
+  if (p.city) meta.push(p.city);
+  document.getElementById('profileMeta').textContent = meta.join(' · ') || '—';
+
+  // Badges
+  document.getElementById('bloodBadge').textContent = '🩸 ' + (val(p.bloodGroup) || 'Unknown Blood Group');
+  document.getElementById('emIdBadge').textContent = '🪪 ' + p.emId;
+
+  // Allergy alert
+  const allergies = val(p.allergies);
+  if (allergies && allergies.toLowerCase() !== 'none' && allergies.toLowerCase() !== 'nil') {
+    document.getElementById('allergyText').textContent = allergies;
+    document.getElementById('allergyAlert').style.display = 'block';
+  }
+
+  // Medical summary
+  document.getElementById('medSummary').innerHTML =
+    dataRow('Blood Group', val(p.bloodGroup)) +
+    dataRow('Blood Pressure', val(p.bloodPressure), bpPill(p.bloodPressure)) +
+    dataRow('Diabetes / Sugar', val(p.sugarLevel), sugarPill(p.sugarLevel)) +
+    dataRow('Allergies', val(p.allergies)) +
+    dataRow('Current Medications', val(p.currentMedications)) +
+    dataRow('Health Conditions', val(p.majorHealthIssues));
+
+  // Contacts
+  let contacts = '';
+  if (val(p.ec1Name)) {
+    contacts += `
+      <div class="contact-card">
+        <div class="cc-top">
+          <div>
+            <div class="cc-name">${p.ec1Name}</div>
+            ${p.ec1Relation ? `<span class="cc-rel">${p.ec1Relation}</span>` : ''}
+          </div>
+        </div>
+        ${p.ec1Profession ? `<div class="cc-info">💼 ${p.ec1Profession}</div>` : ''}
+        ${p.ec1Address ? `<div class="cc-info">🏠 ${p.ec1Address}</div>` : ''}
+        ${p.ec1Phone ? `<a href="tel:${p.ec1Phone}" class="call-btn">📞 Call ${p.ec1Name.split(' ')[0]} (${p.ec1Phone})</a>` : ''}
+      </div>`;
+  }
+  if (val(p.ec2Name)) {
+    contacts += `
+      <div class="contact-card">
+        <div class="cc-top">
+          <div>
+            <div class="cc-name">${p.ec2Name}</div>
+            ${p.ec2Relation ? `<span class="cc-rel">${p.ec2Relation}</span>` : ''}
+          </div>
+        </div>
+        ${p.ec2Profession ? `<div class="cc-info">💼 ${p.ec2Profession}</div>` : ''}
+        ${p.ec2Phone ? `<a href="tel:${p.ec2Phone}" class="call-btn">📞 Call ${p.ec2Name.split(' ')[0]} (${p.ec2Phone})</a>` : ''}
+      </div>`;
+  }
+  if (!contacts) contacts = '<p style="color:#94A3B8;font-size:14px;">No emergency contacts provided</p>';
+  document.getElementById('contactsSection').innerHTML = contacts;
+
+  // Additional info
+  const dob = formatDate(p.dob);
+  document.getElementById('additionalInfo').innerHTML =
+    dataRow('Date of Birth', dob ? dob + (age ? ` (${age} years)` : '') : null) +
+    dataRow('Gender', val(p.gender)) +
+    dataRow('Home Address', [val(p.address), val(p.city), val(p.state), val(p.pin)].filter(Boolean).join(', ') || null);
+
+  // Updated note
+  if (p.updatedAt) {
+    const ts = p.updatedAt.toDate ? p.updatedAt.toDate() : new Date(p.updatedAt);
+    document.getElementById('updatedNote').textContent = 'Profile last updated: ' + ts.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  }
+
+  // Show content
+  document.getElementById('loadingState').style.display = 'none';
+  document.getElementById('profileContent').style.display = 'block';
+
+  // Update page title
+  document.title = name + ' – Emergency Profile | Emernz';
+}
+</script>
+</body>
+</html>

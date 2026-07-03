@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In – Emernz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0A4D8C;--blue-light:#1565A8;--blue-dark:#063661;--green:#1FB981;--orange:#FF9F43;--gray-50:#F8FAFC;--gray-200:#E2E8F0;--gray-600:#475569;--gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:linear-gradient(160deg,var(--blue-dark) 0%,var(--blue) 55%,#1a6bb5 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;}
+.top-bar{position:fixed;top:0;left:0;right:0;padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.1);z-index:10;}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:white;text-decoration:none;}
+.logo-icon{width:34px;height:34px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:18px;height:18px;fill:white;}
+.dot{color:var(--green);}
+.card{background:white;border-radius:24px;width:100%;max-width:440px;padding:40px;box-shadow:0 32px 80px rgba(0,0,0,0.25);margin-top:64px;}
+.card-header{text-align:center;margin-bottom:28px;}
+.card-icon{width:60px;height:60px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;}
+.card-header h1{font-size:26px;font-weight:800;color:var(--gray-900);letter-spacing:-0.5px;margin-bottom:6px;}
+.card-header p{font-size:14px;color:var(--gray-600);}
+/* Role tabs */
+.tabs{display:flex;background:var(--gray-50);border-radius:12px;padding:4px;margin-bottom:28px;gap:4px;}
+.tab{flex:1;padding:10px;text-align:center;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--gray-600);}
+.tab.active{background:white;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:6px;}
+.form-input{width:100%;padding:12px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:15px;font-family:inherit;color:var(--gray-900);outline:none;transition:all .2s;background:var(--gray-50);}
+.form-input:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(10,77,140,0.08);}
+.pwd-wrap{position:relative;}
+.pwd-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#94A3B8;font-size:16px;padding:4px;}
+.forgot{text-align:right;margin-top:4px;}
+.forgot a{font-size:12px;color:var(--blue);font-weight:600;text-decoration:none;}
+.btn-submit{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;border:none;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(10,77,140,0.35);}
+.btn-submit.green{background:linear-gradient(135deg,var(--green),#17A870);}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alert{padding:12px 16px;border-radius:10px;font-size:13px;font-weight:500;margin-bottom:16px;display:none;}
+.alert.show{display:flex;align-items:center;gap:8px;}
+.alert-error{background:#FFF5F5;border:1px solid #FCA5A5;color:#DC2626;}
+.alert-success{background:#F0FDF4;border:1px solid #86EFAC;color:#166534;}
+.divider{text-align:center;color:#94A3B8;font-size:13px;margin:20px 0;position:relative;}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--gray-200);}
+.divider::before{left:0;}.divider::after{right:0;}
+.bottom-link{text-align:center;font-size:14px;color:var(--gray-600);}
+.bottom-link a{color:var(--blue);font-weight:700;text-decoration:none;}
+.info-box{background:rgba(255,159,67,.07);border:1px solid rgba(255,159,67,.3);border-radius:10px;padding:12px 14px;font-size:12px;color:#92400E;line-height:1.6;margin-bottom:18px;display:none;}
+.info-box.show{display:block;}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L13.5 9H20L15 13.5L17 20L12 16L7 20L9 13.5L4 9H10.5L12 2Z"/></svg></div>
+    Emernz<span class="dot">.com</span>
+  </a>
+  <a href="register.html" style="color:white;font-size:13px;font-weight:600;text-decoration:none;">New user? Register →</a>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon">🔐</div>
+    <h1>Welcome Back</h1>
+    <p>Sign in to manage your emergency profile</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" id="userTab" onclick="switchTab('user')">👤 User</div>
+    <div class="tab" id="doctorTab" onclick="switchTab('doctor')">🏥 Hospital / Doctor</div>
+  </div>
+
+  <div class="info-box" id="doctorInfo">
+    <strong>Hospital Portal Login:</strong> Use the credentials you registered with when signing up your hospital. To register a new hospital, <a href="doctor.html" style="color:var(--orange);font-weight:700;">click here</a>.
+  </div>
+
+  <div class="alert alert-error" id="alertBox"><span id="alertMsg"></span></div>
+  <div class="alert alert-success" id="successBox"><span id="successMsg"></span></div>
+
+  <form id="loginForm" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="email">Email Address</label>
+      <input type="email" id="email" class="form-input" placeholder="your@email.com" autocomplete="email" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="password">Password</label>
+      <div class="pwd-wrap">
+        <input type="password" id="password" class="form-input" placeholder="Your password" autocomplete="current-password" required>
+        <button type="button" class="pwd-toggle" id="togglePwd">👁️</button>
+      </div>
+      <div class="forgot"><a href="#" id="forgotLink">Forgot password?</a></div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="submitBtn" style="margin-top:16px;">
+      <span id="btnText">Sign In →</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+  </form>
+
+  <div class="divider">or</div>
+  <div class="bottom-link" id="bottomLink">
+    Don't have an account? <a href="register.html">Create one free</a>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const { auth, db } = initFirebase();
+let currentTab = 'user';
+
+auth.onAuthStateChanged(async user => {
+  if (!user) return;
+  // If already signed in, figure out where to send them
+  const doctorDoc = await db.collection('doctors').doc(user.uid).get();
+  window.location.href = doctorDoc.exists ? 'doctor.html' : 'dashboard.html';
+});
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('userTab').classList.toggle('active', tab === 'user');
+  document.getElementById('doctorTab').classList.toggle('active', tab === 'doctor');
+  document.getElementById('doctorInfo').classList.toggle('show', tab === 'doctor');
+  const btn = document.getElementById('submitBtn');
+  btn.className = 'btn-submit' + (tab === 'doctor' ? ' green' : '');
+  document.getElementById('btnText').textContent = tab === 'doctor' ? 'Sign In to Hospital Portal →' : 'Sign In →';
+  document.getElementById('bottomLink').innerHTML = tab === 'doctor'
+    ? 'Register a hospital? <a href="doctor.html">Click here →</a>'
+    : 'Don\'t have an account? <a href="register.html">Create one free</a>';
+}
+
+document.getElementById('togglePwd').addEventListener('click', () => {
+  const i = document.getElementById('password');
+  i.type = i.type === 'password' ? 'text' : 'password';
+});
+
+document.getElementById('forgotLink').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  if (!email) { showErr('Enter your email address first'); return; }
+  try {
+    await auth.sendPasswordResetEmail(email);
+    document.getElementById('successMsg').textContent = 'Password reset email sent! Check your inbox.';
+    document.getElementById('successBox').classList.add('show');
+  } catch(err) {
+    showErr('Could not send reset email. Check the address and try again.');
+  }
+});
+
+function showErr(msg) {
+  document.getElementById('alertMsg').textContent = msg;
+  document.getElementById('alertBox').classList.add('show');
+  document.getElementById('successBox').classList.remove('show');
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  document.getElementById('alertBox').classList.remove('show');
+  document.getElementById('successBox').classList.remove('show');
+
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!email || !password) { showErr('Please enter both email and password.'); return; }
+
+  document.getElementById('btnText').textContent = 'Signing in...';
+  document.getElementById('spinner').style.display = 'block';
+  document.getElementById('submitBtn').disabled = true;
+
+  try {
+    const cred = await auth.signInWithEmailAndPassword(email, password);
+
+    // Check if this user is a doctor
+    const doctorDoc = await db.collection('doctors').doc(cred.user.uid).get();
+
+    if (currentTab === 'doctor' && !doctorDoc.exists) {
+      await auth.signOut();
+      showErr('No hospital account found for this email. Please register your hospital first.');
+      resetBtn();
+      return;
+    }
+
+    if (currentTab === 'user' && doctorDoc.exists) {
+      // Allow doctor to login from user tab too — redirect to doctor portal
+      window.location.href = 'doctor.html';
+      return;
+    }
+
+    window.location.href = doctorDoc.exists ? 'doctor.html' : 'dashboard.html';
+
+  } catch(err) {
+    resetBtn();
+    if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+      showErr('Incorrect email or password. Please try again.');
+    } else if (err.code === 'auth/too-many-requests') {
+      showErr('Too many attempts. Please try again after a few minutes.');
+    } else {
+      showErr('Sign in failed: ' + err.message);
+    }
+  }
+});
+
+function resetBtn() {
+  document.getElementById('btnText').textContent = currentTab === 'doctor' ? 'Sign In to Hospital Portal →' : 'Sign In →';
+  document.getElementById('spinner').style.display = 'none';
+  document.getElementById('submitBtn').disabled = false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emernz – One Tap Can Save a Life</title>
+<meta name="description" content="Emernz combines NFC-enabled cards, wristbands, badges, and secure digital vaults to keep your loved ones safe during emergencies and everyday life.">
+<meta name="keywords" content="emergency card for elderly, NFC medical ID bracelet, smart emergency wristband, family document vault, medical emergency QR card, child safety wearable">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0A4D8C;
+    --blue-light: #1565A8;
+    --blue-dark: #063661;
+    --green: #1FB981;
+    --green-light: #25D494;
+    --orange: #FF9F43;
+    --white: #FFFFFF;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-400: #94A3B8;
+    --gray-600: #475569;
+    --gray-800: #1E293B;
+    --gray-900: #0F172A;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(10,77,140,0.10);
+    --shadow-lg: 0 12px 48px rgba(10,77,140,0.16);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 22px; color: var(--blue); text-decoration: none; letter-spacing: -0.5px;
+  }
+  .nav-logo .dot { color: var(--green); }
+  .logo-icon {
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { display: flex; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; border: none; }
+  .btn-outline { border: 1.5px solid var(--blue); color: var(--blue); background: transparent; }
+  .btn-outline:hover { background: var(--blue); color: white; }
+  .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: white; box-shadow: 0 4px 16px rgba(10,77,140,0.3); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(10,77,140,0.4); }
+  .btn-green { background: linear-gradient(135deg, var(--green), #17A870); color: white; box-shadow: 0 4px 16px rgba(31,185,129,0.3); }
+  .btn-green:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(31,185,129,0.4); }
+  .btn-lg { padding: 14px 28px; font-size: 16px; border-radius: 50px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue) 45%, #1a6bb5 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9); padding: 8px 16px; border-radius: 50px;
+    font-size: 13px; font-weight: 500; margin-bottom: 28px; backdrop-filter: blur(10px);
+  }
+  .hero-badge .pulse { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.7;transform:scale(1.2)} }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 80px); font-weight: 900; color: white;
+    line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px; max-width: 900px;
+  }
+  .hero h1 .accent { color: var(--orange); }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px); color: rgba(255,255,255,0.75);
+    max-width: 620px; margin: 0 auto 40px; line-height: 1.7; font-weight: 400;
+  }
+  .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.15);
+    width: 100%; max-width: 700px;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 30px; font-weight: 800; color: white; letter-spacing: -1px; }
+  .hero-stat .label { font-size: 12px; color: rgba(255,255,255,0.6); font-weight: 500; margin-top: 2px; }
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    opacity: 0.12; pointer-events: none;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--gray-50); border-bottom: 1px solid var(--gray-200);
+    padding: 20px 5%; display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray-600); font-weight: 500; }
+  .trust-icon { width: 20px; height: 20px; }
+
+  /* SECTION BASE */
+  section { padding: 96px 5%; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  .section-title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; color: var(--gray-900); letter-spacing: -1px; line-height: 1.15; margin-bottom: 16px; }
+  .section-sub { font-size: 17px; color: var(--gray-600); max-width: 560px; line-height: 1.7; }
+  .section-header { margin-bottom: 56px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-sub { margin: 0 auto; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  /* CARDS */
+  .card {
+    background: white; border-radius: var(--radius); padding: 32px;
+    border: 1px solid var(--gray-200); transition: all 0.3s;
+  }
+  .card:hover { border-color: var(--blue); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px;
+  }
+  .card-icon.blue { background: rgba(10,77,140,0.08); }
+  .card-icon.green { background: rgba(31,185,129,0.1); }
+  .card-icon.orange { background: rgba(255,159,67,0.1); }
+  .card h3 { font-size: 18px; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+  .card p { font-size: 14px; color: var(--gray-600); line-height: 1.7; }
+  .card-tag { display: inline-block; background: var(--gray-100); color: var(--gray-600); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 50px; margin-right: 6px; margin-top: 12px; }
+
+  /* PRODUCTS */
+  .products { background: var(--gray-50); }
+  .product-card {
+    background: white; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--gray-200); transition: all 0.3s;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .product-img {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 64px; position: relative; overflow: hidden;
+  }
+  .product-img.blue-bg { background: linear-gradient(135deg, #EBF4FF, #DBEAFE); }
+  .product-img.green-bg { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); }
+  .product-img.orange-bg { background: linear-gradient(135deg, #FFF7ED, #FED7AA); }
+  .product-body { padding: 24px; }
+  .product-body h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900); }
+  .product-body p { font-size: 14px; color: var(--gray-600); margin-bottom: 16px; line-height: 1.6; }
+  .feature-list { list-style: none; }
+  .feature-list li { font-size: 13px; color: var(--gray-600); padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+  .feature-list li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 12px; }
+  .price-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green); color: white; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 50px; margin-top: 16px; }
+
+  /* HOW IT WORKS */
+  .how-it-works { background: white; }
+  .steps-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .steps-container::before {
+    content: ''; position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    z-index: 0;
+  }
+  .step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: white; font-size: 20px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; box-shadow: 0 4px 20px rgba(10,77,140,0.25);
+    border: 3px solid white;
+  }
+  .step h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900); }
+  .step p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+  /* EMERGENCY ACCESS */
+  .emergency-access { background: linear-gradient(160deg, var(--gray-900) 0%, var(--blue-dark) 100%); color: white; }
+  .emergency-access .section-title { color: white; }
+  .emergency-access .section-sub { color: rgba(255,255,255,0.7); }
+  .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+  .access-card {
+    border-radius: var(--radius); padding: 32px;
+    border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px); transition: all 0.3s;
+  }
+  .access-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+  .access-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: white; }
+  .access-card .badge { display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; margin-bottom: 16px; }
+  .badge-public { background: rgba(31,185,129,0.2); color: var(--green); border: 1px solid rgba(31,185,129,0.3); }
+  .badge-hospital { background: rgba(255,159,67,0.2); color: var(--orange); border: 1px solid rgba(255,159,67,0.3); }
+  .access-list { list-style: none; }
+  .access-list li { font-size: 14px; color: rgba(255,255,255,0.75); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; gap: 10px; }
+  .access-list li:last-child { border: none; }
+  .access-list li .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dot-green { background: var(--green); }
+  .dot-orange { background: var(--orange); }
+  .security-badges { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+  .sec-badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 16px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8); display: flex; align-items: center; gap: 6px; }
+
+  /* VAULT */
+  .vault-section { background: var(--gray-50); }
+  .vault-visual {
+    background: white; border-radius: 24px; padding: 40px; border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-lg);
+  }
+  .vault-categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+  .vault-cat {
+    background: var(--gray-50); border-radius: 12px; padding: 16px;
+    border: 1px solid var(--gray-200); display: flex; align-items: center; gap: 12px;
+    font-size: 13px; font-weight: 600; color: var(--gray-700); cursor: pointer; transition: all 0.2s;
+  }
+  .vault-cat:hover { background: rgba(10,77,140,0.05); border-color: var(--blue); color: var(--blue); }
+  .vault-cat-icon { font-size: 20px; }
+  .encryption-bar {
+    margin-top: 24px; padding: 16px; background: rgba(31,185,129,0.06); border: 1px solid rgba(31,185,129,0.2);
+    border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 13px;
+  }
+
+  /* LEGACY */
+  .legacy-section { background: white; }
+  .legacy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .legacy-card { background: var(--gray-50); border-radius: 14px; padding: 24px; border: 1px solid var(--gray-200); }
+  .legacy-card h4 { font-size: 15px; font-weight: 700; color: var(--gray-800); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .legacy-items { display: flex; flex-direction: column; gap: 6px; }
+  .legacy-item { font-size: 13px; color: var(--gray-600); padding: 5px 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 6px; }
+  .legacy-item:last-child { border: none; }
+  .legacy-item::before { content: '·'; color: var(--blue); font-size: 18px; line-height: 1; margin-top: -2px; }
+
+  /* NUTRITION */
+  .nutrition { background: var(--gray-50); }
+  .nutrition-tabs { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+  .tab { padding: 10px 20px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; border: 2px solid var(--gray-200); color: var(--gray-600); background: white; transition: all 0.2s; }
+  .tab.active { background: var(--blue); color: white; border-color: var(--blue); }
+  .nutrition-card { background: white; border-radius: 16px; padding: 28px; border: 1px solid var(--gray-200); }
+  .nutrition-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--gray-800); }
+  .nutrition-card p { font-size: 13px; color: var(--gray-600); line-height: 1.6; margin-bottom: 16px; }
+  .pill { display: inline-block; background: rgba(10,77,140,0.08); color: var(--blue); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 50px; margin: 3px 3px 0 0; }
+  .pill.green { background: rgba(31,185,129,0.1); color: var(--green); }
+  .pill.orange { background: rgba(255,159,67,0.1); color: #E08800; }
+
+  /* PLANS */
+  .plans-section { background: white; }
+  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .plan-card { border-radius: 20px; padding: 36px 28px; border: 1px solid var(--gray-200); position: relative; transition: all 0.3s; }
+  .plan-card:hover { box-shadow: var(--shadow-lg); }
+  .plan-card.featured { background: linear-gradient(160deg, var(--blue), var(--blue-light)); color: white; border-color: transparent; transform: scale(1.04); }
+  .plan-card.featured:hover { transform: scale(1.06); }
+  .plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--orange); color: white; font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 50px; white-space: nowrap; }
+  .plan-name { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; color: var(--green); }
+  .plan-card.featured .plan-name { color: rgba(255,255,255,0.7); }
+  .plan-price { font-size: 40px; font-weight: 900; letter-spacing: -2px; margin-bottom: 4px; color: var(--gray-900); }
+  .plan-card.featured .plan-price { color: white; }
+  .plan-period { font-size: 13px; color: var(--gray-500); margin-bottom: 24px; }
+  .plan-card.featured .plan-period { color: rgba(255,255,255,0.6); }
+  .plan-features { list-style: none; margin-bottom: 28px; }
+  .plan-features li { font-size: 14px; color: var(--gray-600); padding: 8px 0; border-bottom: 1px solid var(--gray-100); display: flex; align-items: flex-start; gap: 8px; }
+  .plan-card.featured .plan-features li { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.1); }
+  .plan-features li::before { content: '✓'; color: var(--green); font-weight: 700; margin-top: 1px; flex-shrink: 0; }
+  .plan-card.featured .plan-features li::before { color: var(--orange); }
+  .plan-cta { width: 100%; display: block; text-align: center; padding: 14px; border-radius: 50px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .plan-cta.outline { border: 2px solid var(--blue); color: var(--blue); background: transparent; }
+  .plan-cta.outline:hover { background: var(--blue); color: white; }
+  .plan-cta.white { background: white; color: var(--blue); }
+  .plan-cta.white:hover { background: var(--orange); color: white; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--gray-50); }
+  .testimonial-card {
+    background: white; border-radius: var(--radius); padding: 28px;
+    border: 1px solid var(--gray-200); display: flex; flex-direction: column; gap: 16px;
+    transition: all 0.3s;
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow); }
+  .stars { color: #F59E0B; font-size: 14px; letter-spacing: 2px; }
+  .testimonial-text { font-size: 15px; color: var(--gray-700); line-height: 1.7; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; }
+  .author-name { font-size: 14px; font-weight: 700; color: var(--gray-800); }
+  .author-role { font-size: 12px; color: var(--gray-500); }
+
+  /* HOSPITAL PORTAL */
+  .hospital-portal { background: linear-gradient(160deg, #F0F9FF, #EBF4FF); }
+  .portal-card { background: white; border-radius: 20px; padding: 40px; border: 1px solid var(--gray-200); box-shadow: var(--shadow); }
+  .portal-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .portal-feat { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: var(--gray-50); border-radius: 10px; }
+  .portal-feat-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .portal-feat h5 { font-size: 14px; font-weight: 700; color: var(--gray-800); margin-bottom: 4px; }
+  .portal-feat p { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+    text-align: center; padding: 96px 5%; color: white;
+  }
+  .cta-section h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 900; letter-spacing: -1px; margin-bottom: 16px; }
+  .cta-section p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer { background: var(--gray-900); color: rgba(255,255,255,0.7); padding: 60px 5% 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand .nav-logo { color: white; font-size: 20px; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 14px; color: rgba(255,255,255,0.55); max-width: 280px; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: white; margin-bottom: 16px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  /* MISC */
+  .green-text { color: var(--green); }
+  .blue-text { color: var(--blue); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 50px; }
+  .chip-blue { background: rgba(10,77,140,0.08); color: var(--blue); }
+  .chip-green { background: rgba(31,185,129,0.1); color: #0F9B6B; }
+  .nfc-mockup {
+    width: 280px; height: 175px; background: linear-gradient(135deg, var(--blue), #1565A8);
+    border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 24px; box-shadow: 0 20px 60px rgba(10,77,140,0.4); position: relative; overflow: hidden;
+    color: white;
+  }
+  .nfc-mockup::after {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .nfc-badge-logo { font-size: 11px; font-weight: 800; opacity: 0.7; letter-spacing: 2px; }
+  .nfc-name { font-size: 18px; font-weight: 700; }
+  .nfc-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+  .nfc-blood { font-size: 11px; opacity: 0.8; }
+  .nfc-qr { width: 36px; height: 36px; background: white; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+
+  .img-placeholder {
+    background: linear-gradient(135deg, #EBF4FF, #DBEAFE);
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 80px; min-height: 300px; border: 1px solid var(--gray-200);
+  }
+  .divider { height: 1px; background: var(--gray-200); margin: 0 5%; }
+
+  /* FLOATING ELEMENTS */
+  .float-card {
+    background: white; border-radius: 12px; padding: 12px 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 1px solid var(--gray-200);
+    display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .grid-2, .grid-3, .grid-4, .steps-container, .access-grid, .vault-categories, .legacy-grid, .plans-grid, .footer-grid { grid-template-columns: 1fr; }
+    .plan-card.featured { transform: none; }
+    .portal-features { grid-template-columns: 1fr; }
+    .steps-container::before { display: none; }
+    .hero { padding: 100px 5% 60px; }
+    .hero-stats { gap: 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nutrition-card .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L13.5 9H20L15 13.5L17 20L12 16L7 20L9 13.5L4 9H10.5L12 2Z"/></svg>
+    </div>
+    Emernz<span class="dot">.com</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#vault">Family Vault</a></li>
+    <li><a href="#nutrition">Health Plans</a></li>
+    <li><a href="#plans">Pricing</a></li>
+    <li><a href="#hospital">For Hospitals</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-outline">Sign In</a>
+    <a href="register.html" class="btn btn-primary">Get Started Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="pulse"></span>
+    NFC + QR + Digital Vault · Trusted by 10,000+ families
+  </div>
+  <h1>Protect What<br><span class="accent">Matters Most</span></h1>
+  <p class="hero-sub">Emernz combines NFC-enabled cards, wristbands, badges, and secure digital vaults to keep your loved ones safe during emergencies and everyday life.</p>
+  <div class="hero-ctas">
+    <a href="register.html" class="btn btn-green btn-lg">🛡️ Get Your Emergency Card</a>
+    <a href="#vault" class="btn btn-outline btn-lg" style="color:white;border-color:rgba(255,255,255,0.4)">🔒 Explore Family Vault</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">10K+</div><div class="label">Families Protected</div></div>
+    <div class="hero-stat"><div class="num">3 sec</div><div class="label">Emergency Access Time</div></div>
+    <div class="hero-stat"><div class="num">AES-256</div><div class="label">Encryption Standard</div></div>
+    <div class="hero-stat"><div class="num">99.9%</div><div class="label">Uptime SLA</div></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">🔒 AES-256 Encrypted</div>
+  <div class="trust-item">🏥 HIPAA-Style Privacy</div>
+  <div class="trust-item">📱 Works Offline</div>
+  <div class="trust-item">🌍 GDPR Compliant</div>
+  <div class="trust-item">⚡ Zero-Knowledge Architecture</div>
+  <div class="trust-item">🛡️ OTP-Verified Access</div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header center">
+    <div class="section-label">Our Products</div>
+    <h2 class="section-title">Smart Safety for Every<br>Family Member</h2>
+    <p class="section-sub">From children to grandparents, our wearables and cards ensure emergency help is always just one tap away.</p>
+  </div>
+  <div class="grid-3">
+    <div class="product-card">
+      <div class="product-img blue-bg">
+        <div class="nfc-mockup">
+          <div class="nfc-badge-logo">EMERNZ</div>
+          <div>
+            <div class="nfc-name">Priya Sharma</div>
+            <div style="font-size:11px;opacity:0.7;margin-top:2px">Age 8 · Student</div>
+          </div>
+          <div class="nfc-bottom">
+            <div>
+              <div class="nfc-blood">Blood Group: A+</div>
+              <div style="font-size:10px;opacity:0.6;margin-top:2px">📞 +91 98765 43210</div>
+            </div>
+            <div class="nfc-qr">📲</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <h3>Smart NFC Wristbands</h3>
+          <span class="price-badge">From ₹399</span>
+        </div>
+        <p>Stylish, waterproof wristbands for kids, elderly, Alzheimer's patients, and travelers. Anyone can tap or scan to reach your family instantly.</p>
+        <ul class="feature-list">
+          <li>Emergency contact details</li>
+          <li>Blood group & allergies</li>
+          <li>QR code + NFC access</li>
+          <li>Waterproof & durable</li>
+          <li>Customizable designs</li>
+        </ul>
+        <div style="margin-top:14px">
+          <span class="card-tag">Kids</span>
+          <span class="card-tag">Elderly</span>
+          <span class="card-tag">Travelers</span>
+          <span class="card-tag">Alzheimer's</span>
+        </div>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px">Shop Wristbands →</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img green-bg">
+        <div style="width:200px;height:125px;background:white;border-radius:12px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,0.1);display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:8px;font-weight:800;color:var(--blue);letter-spacing:1px">EMERNZ CARD</div>
+            <div style="font-size:16px">🚨</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--gray-800)">Rajesh Kumar</div>
+            <div style="font-size:10px;color:var(--gray-500)">Blood: O+  |  Age: 68</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:9px;color:var(--gray-600)">📞 +91 99887 76655<br>⚠️ Diabetic | BP</div>
+            <div style="background:var(--gray-100);padding:6px;border-radius:4px;font-size:14px">📱</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <h3>Emergency Wallet Cards</h3>
+          <span class="price-badge">From ₹199</span>
+        </div>
+        <p>Credit card-sized cards that fit in any wallet. Share critical information instantly without needing a phone or internet.</p>
+        <ul class="feature-list">
+          <li>Name & emergency contacts</li>
+          <li>Blood group & allergies</li>
+          <li>Medical conditions noted</li>
+          <li>Scannable QR code</li>
+          <li>PVC + laminated options</li>
+        </ul>
+        <div style="margin-top:14px">
+          <span class="card-tag">Adults</span>
+          <span class="card-tag">Senior Citizens</span>
+          <span class="card-tag">Patients</span>
+        </div>
+        <a href="#" class="btn btn-green" style="width:100%;justify-content:center;margin-top:20px">Order Cards →</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img orange-bg">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="width:80px;height:80px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.1)">
+            <div style="text-align:center">
+              <div style="font-size:8px;font-weight:800;color:var(--blue);letter-spacing:1px">EMERNZ</div>
+              <div style="font-size:20px">📛</div>
+            </div>
+          </div>
+          <div style="background:white;border-radius:8px;padding:8px 16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.08)">
+            <div style="font-size:12px;font-weight:700;color:var(--gray-800)">Ananya Mehta</div>
+            <div style="font-size:10px;color:var(--gray-500)">St. Mary's School</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+          <h3>Smart Chest Badges</h3>
+          <span class="price-badge">From ₹149</span>
+        </div>
+        <p>Clip-on or pin badges ideal for schools, senior care centers, special needs programs, and large events and tours.</p>
+        <ul class="feature-list">
+          <li>School & institution branding</li>
+          <li>Parent contact on scan</li>
+          <li>Special needs support</li>
+          <li>Bulk pricing for organizations</li>
+          <li>NFC + QR combo</li>
+        </ul>
+        <div style="margin-top:14px">
+          <span class="card-tag">Schools</span>
+          <span class="card-tag">Special Needs</span>
+          <span class="card-tag">Events</span>
+        </div>
+        <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:20px;border-color:var(--blue);color:var(--blue)">Get Badges →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-header center">
+    <div class="section-label">Simple Setup</div>
+    <h2 class="section-title">Ready in 4 Simple Steps</h2>
+    <p class="section-sub">From registration to emergency-ready in under 10 minutes. No technical knowledge needed.</p>
+  </div>
+  <div class="steps-container">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Register Your Family</h3>
+      <p>Create a free account and add family members — children, elderly parents, or anyone who needs protection.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Add Emergency Info</h3>
+      <p>Enter emergency contacts, medical information, blood group, allergies, and any critical health notes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Receive Your Wearable</h3>
+      <p>Your NFC card or wristband arrives at your doorstep, pre-linked to your secure Emernz profile.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>One Tap, Instant Help</h3>
+      <p>Anyone who finds your loved one can scan the QR or tap NFC to view emergency contacts and get help fast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY ACCESS -->
+<section class="emergency-access" id="emergency">
+  <div class="section-header">
+    <div class="section-label" style="color:var(--orange)">Emergency Access</div>
+    <h2 class="section-title">Faster Help When Every<br>Second Counts</h2>
+    <p class="section-sub">We've designed a two-tier access system so the right people see the right information at the right time.</p>
+  </div>
+  <div class="access-grid">
+    <div class="access-card">
+      <div class="badge badge-public">🌐 Public View — No Login Required</div>
+      <h3>Anyone Who Finds Your Loved One</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:16px">Visible instantly by scanning the QR or tapping NFC. No app. No account. No delay.</p>
+      <ul class="access-list">
+        <li><span class="dot dot-green"></span> Full name</li>
+        <li><span class="dot dot-green"></span> Blood group</li>
+        <li><span class="dot dot-green"></span> Emergency contacts (tap to call)</li>
+        <li><span class="dot dot-green"></span> Known allergies</li>
+        <li><span class="dot dot-green"></span> Critical medical notes</li>
+        <li><span class="dot dot-green"></span> Language & special needs</li>
+      </ul>
+    </div>
+    <div class="access-card">
+      <div class="badge badge-hospital">🏥 Hospital Access — Verified Login</div>
+      <h3>Authorized Medical Personnel</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:16px">Full medical history accessible via OTP-verified hospital portal with complete audit logging.</p>
+      <ul class="access-list">
+        <li><span class="dot dot-orange"></span> Complete medical history</li>
+        <li><span class="dot dot-orange"></span> Current medications</li>
+        <li><span class="dot dot-orange"></span> Chronic conditions</li>
+        <li><span class="dot dot-orange"></span> Previous surgeries</li>
+        <li><span class="dot dot-orange"></span> Insurance policy details</li>
+        <li><span class="dot dot-orange"></span> Family doctor contact</li>
+      </ul>
+      <div class="security-badges">
+        <div class="sec-badge">🔐 OTP Verified</div>
+        <div class="sec-badge">📋 Audit Logged</div>
+        <div class="sec-badge">🛡️ HIPAA-Style</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VAULT -->
+<section class="vault-section" id="vault">
+  <div class="grid-2" style="align-items:center;gap:64px">
+    <div>
+      <div class="section-label">Family Digital Vault</div>
+      <h2 class="section-title">Your Family's Important Documents in One Place</h2>
+      <p class="section-sub" style="max-width:100%">Military-grade AES-256 encryption with zero-knowledge architecture. Not even we can read your documents.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:28px">
+        <div class="chip chip-blue">🔒 AES-256 Encrypted</div>
+        <div class="chip chip-green">✅ Zero-Knowledge</div>
+        <div class="chip chip-blue">📱 Access Anywhere</div>
+        <div class="chip chip-green">🔗 Sharable Links</div>
+      </div>
+      <a href="#" class="btn btn-primary btn-lg" style="margin-top:28px">Set Up Your Vault →</a>
+    </div>
+    <div class="vault-visual">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <div style="font-size:24px">🔐</div>
+        <div>
+          <div style="font-weight:700;color:var(--gray-800)">Sharma Family Vault</div>
+          <div style="font-size:12px;color:var(--gray-500)">24 documents · Last updated 2 days ago</div>
+        </div>
+        <div style="margin-left:auto;background:rgba(31,185,129,0.1);color:var(--green);font-size:12px;font-weight:700;padding:4px 10px;border-radius:50px">Secured</div>
+      </div>
+      <div class="vault-categories">
+        <div class="vault-cat"><span class="vault-cat-icon">🪪</span>Aadhaar</div>
+        <div class="vault-cat"><span class="vault-cat-icon">📔</span>Passport</div>
+        <div class="vault-cat"><span class="vault-cat-icon">🏥</span>Insurance</div>
+        <div class="vault-cat"><span class="vault-cat-icon">🏠</span>Property</div>
+        <div class="vault-cat"><span class="vault-cat-icon">🏦</span>Banking</div>
+        <div class="vault-cat"><span class="vault-cat-icon">💊</span>Medical</div>
+        <div class="vault-cat"><span class="vault-cat-icon">📈</span>Investments</div>
+        <div class="vault-cat"><span class="vault-cat-icon">🚗</span>Vehicles</div>
+        <div class="vault-cat"><span class="vault-cat-icon">📜</span>Will & POA</div>
+      </div>
+      <div class="encryption-bar">
+        <span style="font-size:20px">🛡️</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--green)">End-to-End Encrypted</div>
+          <div style="font-size:11px;color:var(--gray-600)">AES-256 · Zero-Knowledge · Only you hold the keys</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGACY -->
+<section class="legacy-section" id="legacy">
+  <div class="section-header center">
+    <div class="section-label">What My Family Should Know</div>
+    <h2 class="section-title">Your Complete Family<br>Life Record</h2>
+    <p class="section-sub">Inspired by legacy planning — everything your family needs to know, organized and protected. You decide what stays private.</p>
+  </div>
+  <div class="legacy-grid">
+    <div class="legacy-card">
+      <h4>👤 Personal Information</h4>
+      <div class="legacy-items">
+        <div class="legacy-item">Family doctor & contacts</div>
+        <div class="legacy-item">Tax consultant details</div>
+        <div class="legacy-item">Insurance agent</div>
+        <div class="legacy-item">Blood group & health ID</div>
+        <div class="legacy-item">Emergency contacts</div>
+      </div>
+    </div>
+    <div class="legacy-card">
+      <h4>📄 Key Documents</h4>
+      <div class="legacy-items">
+        <div class="legacy-item">Passport & visa records</div>
+        <div class="legacy-item">Driving license</div>
+        <div class="legacy-item">PAN card</div>
+        <div class="legacy-item">Aadhaar card</div>
+        <div class="legacy-item">Insurance policies</div>
+      </div>
+    </div>
+    <div class="legacy-card">
+      <h4>💰 Financial Assets</h4>
+      <div class="legacy-items">
+        <div class="legacy-item">Bank accounts</div>
+        <div class="legacy-item">Fixed deposits & RDs</div>
+        <div class="legacy-item">Mutual funds & stocks</div>
+        <div class="legacy-item">Property details</div>
+        <div class="legacy-item">Gold & valuables</div>
+      </div>
+    </div>
+    <div class="legacy-card">
+      <h4>🚗 Vehicles</h4>
+      <div class="legacy-items">
+        <div class="legacy-item">Registration numbers</div>
+        <div class="legacy-item">Insurance details</div>
+        <div class="legacy-item">Engine & chassis numbers</div>
+        <div class="legacy-item">RC & pollution cert.</div>
+        <div class="legacy-item">Service history</div>
+      </div>
+    </div>
+    <div class="legacy-card">
+      <h4>🔌 Utilities</h4>
+      <div class="legacy-items">
+        <div class="legacy-item">Electricity account</div>
+        <div class="legacy-item">Gas connection</div>
+        <div class="legacy-item">Internet provider</div>
+        <div class="legacy-item">Mobile connections</div>
+        <div class="legacy-item">Water & municipality</div>
+      </div>
+    </div>
+    <div class="legacy-card">
+      <h4>📋 Liabilities & Legal</h4>
+      <div class="legacy-items">
+        <div class="legacy-item">Loans & EMIs</div>
+        <div class="legacy-item">Pending debts</div>
+        <div class="legacy-item">Guarantees given</div>
+        <div class="legacy-item">Will & nominations</div>
+        <div class="legacy-item">Power of attorney</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px">
+    <a href="register.html" class="btn btn-primary btn-lg">Create My Family Record →</a>
+  </div>
+</section>
+
+<!-- NUTRITION -->
+<section class="nutrition" id="nutrition">
+  <div class="section-header">
+    <div class="section-label">Health & Nutrition</div>
+    <h2 class="section-title">Healthy Living<br>For Every Age</h2>
+    <p class="section-sub">Expert-curated nutrition plans, downloadable meal guides, and health blogs — personalized by age and condition.</p>
+  </div>
+  <div class="nutrition-tabs">
+    <div class="tab active">👧 Kids</div>
+    <div class="tab">🧑 Adults</div>
+    <div class="tab">👴 Senior Citizens</div>
+  </div>
+  <div class="grid-3">
+    <div class="nutrition-card">
+      <div style="font-size:32px;margin-bottom:12px">🥦</div>
+      <h4>Growth Nutrition Plans</h4>
+      <p>Age-appropriate meal plans designed by pediatric nutritionists to support healthy growth and development in children.</p>
+      <div>
+        <span class="pill">Ages 2–5</span>
+        <span class="pill">Ages 6–12</span>
+        <span class="pill">Teens</span>
+      </div>
+      <a href="#" style="display:inline-block;margin-top:16px;color:var(--blue);font-size:13px;font-weight:600;text-decoration:none">Download Free Plan →</a>
+    </div>
+    <div class="nutrition-card">
+      <div style="font-size:32px;margin-bottom:12px">🛡️</div>
+      <h4>Immunity Booster Plans</h4>
+      <p>Seasonal immunity plans with recipes rich in vitamins, zinc, and antioxidants to keep kids healthy year-round.</p>
+      <div>
+        <span class="pill green">Vitamin C Rich</span>
+        <span class="pill green">Zinc Foods</span>
+        <span class="pill green">Probiotics</span>
+      </div>
+      <a href="#" style="display:inline-block;margin-top:16px;color:var(--blue);font-size:13px;font-weight:600;text-decoration:none">View Recipes →</a>
+    </div>
+    <div class="nutrition-card">
+      <div style="font-size:32px;margin-bottom:12px">🥗</div>
+      <h4>Healthy School Tiffin Ideas</h4>
+      <p>50+ quick, nutritious, kid-approved lunch box recipes that make school meals exciting and wholesome.</p>
+      <div>
+        <span class="pill orange">Quick Prep</span>
+        <span class="pill orange">No Sugar</span>
+        <span class="pill orange">High Protein</span>
+      </div>
+      <a href="#" style="display:inline-block;margin-top:16px;color:var(--blue);font-size:13px;font-weight:600;text-decoration:none">Browse Recipes →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-section" id="plans">
+  <div class="section-header center">
+    <div class="section-label">Subscription Plans</div>
+    <h2 class="section-title">Choose Your<br>Family's Safety Plan</h2>
+    <p class="section-sub">Start free, upgrade as your family grows. No long-term contracts — cancel anytime.</p>
+  </div>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">₹0</div>
+      <div class="plan-period">Forever free · 2 family members</div>
+      <ul class="plan-features">
+        <li>Basic emergency profile</li>
+        <li>Public emergency card (QR)</li>
+        <li>2 family members</li>
+        <li>1 document storage</li>
+        <li>Email support</li>
+      </ul>
+      <a href="register.html" class="plan-cta outline">Get Started Free</a>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Family Premium</div>
+      <div class="plan-price">₹999</div>
+      <div class="plan-period">per year · Unlimited members</div>
+      <ul class="plan-features">
+        <li>Unlimited family members</li>
+        <li>Encrypted document vault</li>
+        <li>NFC + QR wearables</li>
+        <li>Health & nutrition plans</li>
+        <li>Temporary sharing links</li>
+        <li>Activity & access logs</li>
+        <li>Priority email support</li>
+      </ul>
+      <a href="register.html" class="plan-cta white">Start Premium →</a>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Care Plus</div>
+      <div class="plan-price">₹2,499</div>
+      <div class="plan-period">per year · Everything included</div>
+      <ul class="plan-features">
+        <li>Everything in Premium</li>
+        <li>Doctor access portal</li>
+        <li>Insurance recommendations</li>
+        <li>Legacy planning tools</li>
+        <li>Hospital integration</li>
+        <li>Dedicated account manager</li>
+        <li>24/7 priority support</li>
+      </ul>
+      <a href="register.html" class="plan-cta outline">Get Care Plus →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header center">
+    <div class="section-label">Real Stories</div>
+    <h2 class="section-title">Families Who Feel<br>Safer Every Day</h2>
+  </div>
+  <div class="grid-3">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"My 78-year-old father got lost at a market. A shopkeeper scanned his Emernz wristband and called me within minutes. This product saved us from the worst moment of our lives."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:linear-gradient(135deg,#0A4D8C,#1FB981)">S</div>
+        <div>
+          <div class="author-name">Sunita Reddy</div>
+          <div class="author-role">Mother of 3, Hyderabad</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"We enrolled our special needs son in a school program using Emernz badges. The peace of mind is priceless. Teachers and parents all love how simple it is."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:linear-gradient(135deg,#FF9F43,#E08800)">R</div>
+        <div>
+          <div class="author-name">Ramesh Nair</div>
+          <div class="author-role">Parent & Special Educator, Kochi</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Our hospital signed up for Emernz integration. Scanning the patient's card instantly showed us blood group, allergies, and emergency contacts. It genuinely speeds up critical care."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:linear-gradient(135deg,#1FB981,#0F9B6B)">D</div>
+        <div>
+          <div class="author-name">Dr. Priya Iyer</div>
+          <div class="author-role">Emergency Physician, Chennai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSPITAL PORTAL -->
+<section class="hospital-portal" id="hospital">
+  <div class="grid-2" style="align-items:center;gap:64px">
+    <div>
+      <div class="section-label">For Healthcare Providers</div>
+      <h2 class="section-title">The Hospital Portal Built<br>for Emergency Speed</h2>
+      <p class="section-sub" style="max-width:100%">Verified hospitals and clinics get a dedicated portal to scan, verify, and access patient records in under 30 seconds, with complete audit trails.</p>
+      <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+        <div class="float-card">🏥 <span>Register your hospital — <strong>free for 6 months</strong></span></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a href="doctor.html" class="btn btn-primary">Register Hospital →</a>
+        <a href="#" class="btn btn-outline">View Documentation</a>
+      </div>
+    </div>
+    <div class="portal-card">
+      <div style="display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--gray-200);margin-bottom:20px">
+        <div style="width:40px;height:40px;background:rgba(10,77,140,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">🏥</div>
+        <div>
+          <div style="font-weight:700;color:var(--gray-800)">Hospital Emergency Portal</div>
+          <div style="font-size:12px;color:var(--green);font-weight:600">● Verified Institution</div>
+        </div>
+      </div>
+      <div class="portal-features">
+        <div class="portal-feat">
+          <div class="portal-feat-icon" style="background:rgba(10,77,140,0.08)">📲</div>
+          <div>
+            <h5>QR & NFC Scan</h5>
+            <p>Instant patient identification using any smartphone camera or NFC reader.</p>
+          </div>
+        </div>
+        <div class="portal-feat">
+          <div class="portal-feat-icon" style="background:rgba(31,185,129,0.1)">🔐</div>
+          <div>
+            <h5>OTP Verification</h5>
+            <p>Every access requires real-time OTP to protect patient privacy.</p>
+          </div>
+        </div>
+        <div class="portal-feat">
+          <div class="portal-feat-icon" style="background:rgba(255,159,67,0.1)">📋</div>
+          <div>
+            <h5>Full Medical History</h5>
+            <p>Medications, chronic conditions, surgeries, and insurance — all in one view.</p>
+          </div>
+        </div>
+        <div class="portal-feat">
+          <div class="portal-feat-icon" style="background:rgba(10,77,140,0.08)">📊</div>
+          <div>
+            <h5>Audit Logs</h5>
+            <p>Complete record of who accessed what and when — compliant and traceable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="hero-badge" style="margin:0 auto 24px">
+    <span class="pulse"></span>
+    Join 10,000+ families already protected
+  </div>
+  <h2>One Tap Can Save a Life.</h2>
+  <p>Set up your family's emergency profile in under 10 minutes. Start free — no credit card required.</p>
+  <div class="cta-btns">
+    <a href="register.html" class="btn btn-green btn-lg">🛡️ Protect My Family Now</a>
+    <a href="#" class="btn btn-outline btn-lg" style="color:white;border-color:rgba(255,255,255,0.4)">🎥 Watch Demo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:white"><path d="M12 2L13.5 9H20L15 13.5L17 20L12 16L7 20L9 13.5L4 9H10.5L12 2Z"/></svg>
+        </div>
+        Emernz<span class="dot">.com</span>
+      </a>
+      <p>Smart safety for every family. NFC-enabled wearables and secure digital vaults to protect your loved ones in emergencies.</p>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,0.7)">🔒 AES-256 Secured</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,0.7)">🇮🇳 Made in India</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">NFC Wristbands</a></li>
+        <li><a href="#">Emergency Cards</a></li>
+        <li><a href="#">Smart Badges</a></li>
+        <li><a href="#">For Schools</a></li>
+        <li><a href="#">For Seniors</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Features</h4>
+      <ul>
+        <li><a href="#">Family Vault</a></li>
+        <li><a href="#">Emergency Access</a></li>
+        <li><a href="#">Legacy Planning</a></li>
+        <li><a href="#">Nutrition Plans</a></li>
+        <li><a href="#">Insurance Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Hospital Partners</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Data Security</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Emernz.com · All rights reserved · A social venture for family safety</p>
+    <p>Payments by Razorpay & Stripe · Secured by AES-256 encryption</p>
+  </div>
+</footer>
+
+<script>
+  // Nutrition tabs
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Scroll-based nav transparency
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 20) {
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Simple fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .product-card, .step, .access-card, .testimonial-card, .legacy-card, .nutrition-card, .plan-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s, border-color 0.3s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
